@@ -31,7 +31,7 @@
       "buttons": [
         {
           "type": "url",
-          "value": "https://github.com/KhaledRostampour/kurdish-crossword",
+          "value": "https://github.com/KhaledRostampour/xezene-content",
           "label": {
             "sorani": "سەردانی ماڵپەڕ"
           }
@@ -59,7 +59,7 @@
       "buttons": [
         {
           "type": "url",
-          "value": "https://github.com/KhaledRostampour/kurdish-crossword",
+          "value": "https://github.com/KhaledRostampour/xezene-content",
           "label": {
             "kurmanji": "Here malperê"
           }
@@ -89,7 +89,7 @@
       "buttons": [
         {
           "type": "url",
-          "value": "https://github.com/KhaledRostampour/kurdish-crossword",
+          "value": "https://github.com/KhaledRostampour/xezene-content",
           "label": {
             "sorani": "ماڵپەڕ",
             "kurmanji": "Malper"
