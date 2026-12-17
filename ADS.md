@@ -1,9 +1,9 @@
 # Advertisers (ads.json)
 
-Edit **ads.json** in the `content` branch on GitHub:
-https://github.com/KhaledRostampour/kurdish-crossword/edit/content/ads.json
-Upload pictures to the **ads/** folder of the same branch
-(https://github.com/KhaledRostampour/kurdish-crossword/upload/content/ads). Portrait, about
+Edit **ads.json** in the public repository xezene-content on GitHub:
+https://github.com/KhaledRostampour/xezene-content/edit/main/ads.json
+Upload pictures to the **ads/** folder of the same repository
+(https://github.com/KhaledRostampour/xezene-content/upload/main/ads). Portrait, about
 720x1280, WebP or JPG, under ~150 KB. **Give a changed picture a new name** (shop_2.webp):
 phones download each name once and keep it.
 
