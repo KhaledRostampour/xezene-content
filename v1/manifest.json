@@ -1,6 +1,6 @@
 {
  "base": 1,
- "rev": 3,
+ "rev": 4,
  "files": {
   "sorani/glossary.json": {
    "rev": 1,
@@ -67,19 +67,7 @@
    "sha256": "a916ba4693b17392d76fa9438ff3ae7389f746533f014f7cbe723599bbe49477",
    "path": "sections/test_proverbs/sorani.json.patch",
    "bytes": 1296
-  },
-  "sponsor_config.json": {
-   "rev": 1,
-   "sha256": "31229667feb22c5b20b80ffaf9440220ea2f1a716c7447a9d831eab1eea253e7",
-   "path": "sponsor_config.json.patch",
-   "bytes": 734
   }
  },
- "assets": {
-  "assets/images/ads/test_ad.webp": {
-   "rev": 1,
-   "sha256": "b152c00fe5ce0974268336db8656d1453ed96e5572625e23631f3e2195dba0eb",
-   "bytes": 23974
-  }
- }
+ "assets": {}
 }

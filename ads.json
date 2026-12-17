@@ -1,0 +1,109 @@
+{
+  "_help": "Xezêne ads. Edit on GitHub, save (Commit changes), phones use it from their next start. Every field: see ADS.md in this branch. Remove the 3 test ads before launch.",
+  "enabled": true,
+  "minLevel": 3,
+  "minGapLevels": 2,
+  "maxGapLevels": 4,
+  "cooldownSeconds": 20,
+  "closeButtonDelaySeconds": 3,
+  "showSample": true,
+  "whatsappNumber": "+9647500000000",
+  "contactEmail": "ads@example.com",
+  "campaigns": [
+    {
+      "id": "test_shop_sorani",
+      "active": true,
+      "dialects": [
+        "sorani"
+      ],
+      "fromLevel": 1,
+      "toLevel": 100000,
+      "maxShows": 5,
+      "weight": 1,
+      "image": "ads/test_1.webp",
+      "title": {
+        "sorani": "☁ ڕیکلامی تاقیکاری ١"
+      },
+      "body": {
+        "sorani": "تەنیا بۆ سۆرانی. دوگمەی ماڵپەڕ و کۆدی داشکاندن."
+      },
+      "code": "XEZENE10",
+      "buttons": [
+        {
+          "type": "url",
+          "value": "https://github.com/KhaledRostampour/kurdish-crossword",
+          "label": {
+            "sorani": "سەردانی ماڵپەڕ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_shop_kurmanji",
+      "active": true,
+      "dialects": [
+        "kurmanji"
+      ],
+      "fromLevel": 1,
+      "toLevel": 100000,
+      "maxShows": 5,
+      "weight": 1,
+      "image": "ads/test_2.webp",
+      "title": {
+        "kurmanji": "☁ Reklama ceribandinê 2"
+      },
+      "body": {
+        "kurmanji": "Tenê ji bo Kurmancî. Bişkoka malperê û koda daxistinê."
+      },
+      "code": "XEZENE20",
+      "buttons": [
+        {
+          "type": "url",
+          "value": "https://github.com/KhaledRostampour/kurdish-crossword",
+          "label": {
+            "kurmanji": "Here malperê"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_both",
+      "active": true,
+      "dialectWeight": {
+        "kurmanji": 3,
+        "sorani": 1
+      },
+      "fromLevel": 1,
+      "toLevel": 100000,
+      "maxShows": 5,
+      "weight": 1,
+      "image": "ads/test_3.webp",
+      "title": {
+        "sorani": "☁ ڕیکلامی تاقیکاری ٣",
+        "kurmanji": "☁ Reklama ceribandinê 3"
+      },
+      "body": {
+        "sorani": "بۆ هەردوو زاراوە، زیاتر بۆ کورمانجی.",
+        "kurmanji": "Ji bo herdu zaravayan, bêtir ji bo Kurmancî."
+      },
+      "buttons": [
+        {
+          "type": "url",
+          "value": "https://github.com/KhaledRostampour/kurdish-crossword",
+          "label": {
+            "sorani": "ماڵپەڕ",
+            "kurmanji": "Malper"
+          }
+        },
+        {
+          "type": "email",
+          "value": "ads@example.com",
+          "label": {
+            "sorani": "ئیمەیڵ",
+            "kurmanji": "E-name"
+          }
+        }
+      ]
+    }
+  ]
+}
