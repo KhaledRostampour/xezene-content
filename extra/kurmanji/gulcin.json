@@ -1,0 +1,13 @@
+{
+  "about": "Gulçin cards. category: poem, modern, proverb, wisdom. text: use \\n for a new line. picture = background picture name (optional). id = any short name.",
+  "items": [
+    {
+      "id": "guest",
+      "text": "Mêvan mêvanê Xwedê ye",
+      "author": "Gotina pêşiyan a kurdî",
+      "work": "",
+      "category": "proverb",
+      "picture": "phase_09_ararat"
+    }
+  ]
+}

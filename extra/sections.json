@@ -1,0 +1,61 @@
+{
+  "about": "New home sections. template: quiz (questions with the letter wheel) or cards (one card per page). icon: see README. items: the questions or cards, per dialect, in the same simple format as challenge.json / gulcin.json.",
+  "items": [
+    {
+      "id": "kurdish_cities",
+      "template": "quiz",
+      "icon": "map",
+      "color": "#C0392B",
+      "dialects": [
+        "sorani",
+        "kurmanji"
+      ],
+      "title": {
+        "sorani": "شارەکانی کوردستان",
+        "kurmanji": "Bajarên Kurdistanê"
+      },
+      "subtitle": {
+        "sorani": "شارەکان بناسە",
+        "kurmanji": "Bajaran nas bike"
+      },
+      "items": {
+        "sorani": [
+          {
+            "id": "sul",
+            "question": "کام شار لە ساڵی ١٧٨٤ دامەزرا و چیای گۆیژە لە بەرامبەریدایە؟",
+            "answer": "سلێمانی",
+            "category": "place",
+            "picture": "phase_13_sulaymaniyah",
+            "fact": "سلێمانی پایتەختی میرنشینی بابان بوو."
+          },
+          {
+            "id": "van",
+            "question": "گەورەترین دەریاچەی باکووری کوردستان چ ناوێکی هەیە؟",
+            "answer": "وان",
+            "category": "place",
+            "picture": "phase_08_lake_van",
+            "fact": "دەریاچەی وان ئاوەکەی سوێرە."
+          }
+        ],
+        "kurmanji": [
+          {
+            "id": "hew",
+            "question": "Paytexta Herêma Kurdistanê kîjan bajar e?",
+            "answer": "Hewlêr",
+            "category": "place",
+            "picture": "phase_01_erbil_citadel",
+            "fact": "Keleha Hewlêrê di sala 2014an de ket lîsteya mîrasa cîhanê ya UNESCOyê."
+          },
+          {
+            "id": "van",
+            "question": "Gola herî mezin a Bakurê Kurdistanê çi navî ye?",
+            "answer": "Wan",
+            "category": "place",
+            "picture": "phase_08_lake_van",
+            "fact": "Ava Gola Wanê şor e."
+          }
+        ]
+      }
+    }
+  ]
+}

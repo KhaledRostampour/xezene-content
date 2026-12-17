@@ -1,0 +1,69 @@
+{
+  "about": "Learn lessons. Each lesson: id, title (Sorani), title_english, unit (lessons with the same unit go together), unit_title, unit_english, icon, cards (type: note, letter, table, sentence) and practice words (word, english, optional sentence with ___ where the word goes).",
+  "items": [
+    {
+      "id": "instruments",
+      "title": "ئامێرە مۆسیقییەکان",
+      "title_english": "Musical instruments",
+      "unit": "more",
+      "unit_title": "وانەی نوێ",
+      "unit_english": "New lessons",
+      "icon": "music_note",
+      "cards": [
+        {
+          "type": "note",
+          "heading": "مۆسیقای کوردی",
+          "kurdish": "دەف و تەمبوور و شمشاڵ لە کۆنترین ئامێرەکانی مۆسیقای کوردین.",
+          "english": "The daf, the tanbur and the shimshal are among the oldest instruments of Kurdish music."
+        },
+        {
+          "type": "table",
+          "heading": "ئامێرەکان",
+          "english": "Instruments",
+          "rows": [
+            [
+              "دەف",
+              "frame drum",
+              ""
+            ],
+            [
+              "تەمبوور",
+              "tanbur (long-necked lute)",
+              ""
+            ],
+            [
+              "شمشاڵ",
+              "shepherd's flute",
+              ""
+            ],
+            [
+              "زوڕنا",
+              "zurna (folk oboe)",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "sentence",
+          "kurdish": "باپیرم شمشاڵ لێدەدات.",
+          "english": "My grandfather plays the shimshal."
+        }
+      ],
+      "practice": [
+        {
+          "word": "دەف",
+          "english": "frame drum"
+        },
+        {
+          "word": "تەمبوور",
+          "english": "tanbur"
+        },
+        {
+          "word": "شمشاڵ",
+          "english": "shepherd's flute",
+          "sentence": "باپیرم ___ لێدەدات."
+        }
+      ]
+    }
+  ]
+}

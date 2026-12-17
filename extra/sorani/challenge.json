@@ -1,0 +1,15 @@
+{
+  "about": "Challenge questions. answer = one word, 2 to 10 letters, no spaces. category: place, history, culture, nature, people, language, food, music. level: easy, medium, hard. picture = a place picture name (optional). id = any short name, keep it the same when you fix a question.",
+  "items": [
+    {
+      "id": "newroz_month",
+      "question": "جەژنی نەورۆز لە کام مانگی ساڵدا دەگیرێت؟",
+      "answer": "ئازار",
+      "category": "culture",
+      "level": "easy",
+      "picture": "phase_27_newroz",
+      "fact": "نەورۆز لە ٢١ی ئازار دەگیرێت و سەرەتای بەهار و ساڵی نوێی کوردییە.",
+      "info": "نەورۆز کۆنترین جەژنی کوردییە. خەڵک ئاگر دەکەنەوە، دەچنە دەشت و دەر و هەڵدەپەڕن."
+    }
+  ]
+}

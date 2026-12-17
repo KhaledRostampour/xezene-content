@@ -1,0 +1,68 @@
+{
+  "about": "Learn lessons, same fields as in sorani/learn.json.",
+  "items": [
+    {
+      "id": "instruments",
+      "title": "Amûrên muzîkê",
+      "title_english": "Musical instruments",
+      "unit": "more",
+      "unit_title": "Dersên nû",
+      "unit_english": "New lessons",
+      "icon": "music_note",
+      "cards": [
+        {
+          "type": "note",
+          "heading": "Muzîka kurdî",
+          "kurdish": "Def, tembûr û bilûr ji amûrên herî kevn ên muzîka kurdî ne.",
+          "english": "The daf, the tembûr and the bilûr (shepherd's flute) are among the oldest instruments of Kurdish music."
+        },
+        {
+          "type": "table",
+          "heading": "Amûr",
+          "english": "Instruments",
+          "rows": [
+            [
+              "def",
+              "frame drum",
+              ""
+            ],
+            [
+              "tembûr",
+              "tembûr (long-necked lute)",
+              ""
+            ],
+            [
+              "bilûr",
+              "shepherd's flute",
+              ""
+            ],
+            [
+              "zirne",
+              "zurna (folk oboe)",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "sentence",
+          "kurdish": "Bapîrê min bilûrê lê dixe.",
+          "english": "My grandfather plays the bilûr."
+        }
+      ],
+      "practice": [
+        {
+          "word": "def",
+          "english": "frame drum"
+        },
+        {
+          "word": "tembûr",
+          "english": "tembûr"
+        },
+        {
+          "word": "bilûr",
+          "english": "shepherd's flute"
+        }
+      ]
+    }
+  ]
+}

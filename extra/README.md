@@ -1,0 +1,41 @@
+# extra/: content you edit by hand
+
+Every file here has `"items": [ ... ]`. Each `{ ... }` is one item. To add one: copy the example, paste it after a comma, change the text, Commit. To remove one: delete it (watch the commas). The `"about"` line is only a note for you.
+
+Phones pick changes up about 5 minutes after you commit (backup mirrors can take up to 12 hours). On the phone: Settings → "new content", then close the app fully and open it again.
+
+Rules the app follows:
+- Same `id` (or same word / proverb text) as something already in the app = that item is **fixed**. New id = **added**.
+- A file with a JSON typo is ignored; the phone keeps the last good copy.
+- Deleting a whole file removes everything it added.
+
+## Fields
+
+**sorani/words.json, kurmanji/words.json** (meanings shown in the crossword's word list)
+- `word` the Kurdish word (Kurmanji in normal or capital letters, both work)
+- `english`, `meaning` (in the same dialect), `other_dialect` (the word in the other dialect)
+- Adding a meaning does not put a word into a puzzle. New puzzle levels come from Claude.
+
+**challenge.json** (Pêşbazî / پێشبڕکێ): `id`, `question`, `answer` (one word, 2 to 10 letters), `category` (place, history, culture, nature, people, language, food, music), `level` (easy, medium, hard), `picture` (optional, a name like `phase_27_newroz`), `fact` (shown after solving), `info` (longer text, optional). New questions come after the built-in ones.
+
+**proverbs.json** (proverb of the day): `proverb`, `clue`. Only real proverbs, written exactly.
+
+**gulcin.json** (Gulçin / گوڵچن): `id`, `text` (`\n` = new line), `author`, `work` (book, optional), `category` (poem, modern, proverb, wisdom), `picture` (optional).
+
+**learn.json** (Learn Kurdish): one item = one lesson.
+- `id`, `title`, `title_english`, `icon` (music_note, palette, restaurant, celebration, place, map, star, lightbulb, pets, nature, ...)
+- `unit`, `unit_title`, `unit_english`: lessons with the same `unit` are shown together under that heading.
+- `cards`, each with a `type`:
+  - `note`: `heading`, `kurdish`, `english`
+  - `letter`: `kurdish` (the letter), `latin`, `english`, `example`, `example_english`
+  - `table`: `heading`, `english`, `rows` (each row: `["Kurdish", "English", ""]`)
+  - `sentence`: `kurdish`, `english`
+- `practice`: words spelled on the letter wheel: `word`, `english`, optional `sentence` with `___` where the word goes.
+
+**life_skills.json**: `id`, `icon` (lightbulb, psychology, favorite, ...), `colors` (two colours), then `sorani` and `kurmanji`, each with `title`, `tagline`, `why`, `tip1`, `tip2`, `tip3`, `source`.
+
+**sections.json** (new buttons on the home screen): `id`, `template` (`quiz` or `cards`), `icon` (quiz, trophy, history, book, flower, star, lightbulb, nature, mountain, map, world, music, art, food, sport, health, child, family, animal, space, tech, math, language, chat, person, calendar, celebration, heart, school, puzzle), `color` (like `#C0392B`), `dialects`, `title` and `subtitle` per dialect, and `items` per dialect: questions in the challenge.json format (quiz) or cards in the gulcin.json format (cards).
+
+## Picture names
+
+Any place picture already in the app works: `phase_01_erbil_citadel`, `phase_03_hawraman`, `phase_08_lake_van`, `phase_09_ararat`, `phase_13_sulaymaniyah`, `phase_27_newroz`, ... (the full list is the "Picture" column in the Excel workbook). New pictures come from Claude.

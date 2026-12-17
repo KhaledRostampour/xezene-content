@@ -1,0 +1,31 @@
+{
+  "about": "Life-skill cards shown between levels. Same fields as the app's skills: id, icon, colors (two colours), then sorani and kurmanji with title, tagline, why, tip1, tip2, tip3, source. A skill with an id the app already has replaces it.",
+  "items": [
+    {
+      "id": "learn_from_mistakes",
+      "icon": "lightbulb",
+      "colors": [
+        "#2E8B57",
+        "#0F3D26"
+      ],
+      "sorani": {
+        "title": "فێربوون لە هەڵە",
+        "tagline": "هەڵە کۆتایی نییە، وانەیەکە.",
+        "why": "هەموو کەسێک هەڵە دەکات. ئەوەی گرنگە ئەوەیە لێی فێر ببیت و دووبارەی نەکەیتەوە.",
+        "tip1": "دوای هەر هەڵەیەک بپرسە: چی ڕوویدا و بۆچی؟",
+        "tip2": "هەڵەکەت بە ڕاستگۆیی قبووڵ بکە و ئەگەر پێویست بوو داوای لێبوردن بکە.",
+        "tip3": "جارێکی تر ڕێگایەکی نوێ تاقی بکەرەوە.",
+        "source": "خەزێنە"
+      },
+      "kurmanji": {
+        "title": "Ji şaşiyan fêrbûn",
+        "tagline": "Şaşî ne dawî ye, ders e.",
+        "why": "Her kes şaşiyan dike. Ya girîng ew e ku tu jê fêr bibî û dubare nekî.",
+        "tip1": "Piştî her şaşiyekê bipirse: çi qewimî û çima?",
+        "tip2": "Şaşiya xwe bi rastî qebûl bike û heke pêwîst be lêborînê bixwaze.",
+        "tip3": "Cara din rêyeke nû biceribîne.",
+        "source": "Xezêne"
+      }
+    }
+  ]
+}

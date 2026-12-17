@@ -1,0 +1,9 @@
+{
+  "about": "Proverb of the day. proverb = the proverb exactly, clue = a short hint in Sorani. A proverb already in the app (same text) gets the new clue; a new one is added to the daily list.",
+  "items": [
+    {
+      "proverb": "میوان میوانی خوایە",
+      "clue": "دەربارەی میوانە: میوان بە ڕێزەوە پێشوازی لێ دەکرێت."
+    }
+  ]
+}
