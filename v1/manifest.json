@@ -1,6 +1,6 @@
 {
  "base": 1,
- "rev": 1,
+ "rev": 2,
  "files": {
   "sorani/glossary.json": {
    "rev": 1,
@@ -37,6 +37,36 @@
    "sha256": "f2aaf0e5c4f293cd37727c71d1bb04cf898b7c0b34fd65dbf0a8add884f2efe7",
    "path": "kurmanji/learn.json.patch",
    "bytes": 1501
+  },
+  "sections.json": {
+   "rev": 1,
+   "sha256": "5ad221d02e11513e7c192641936330b73ff533179f848c7065defb3e10a55624",
+   "path": "sections.json.patch",
+   "bytes": 596
+  },
+  "sections/test_places/kurmanji.json": {
+   "rev": 1,
+   "sha256": "36f5859b41ddc2d078f7e3cea16b6b659a7feefd073056b3288138f3d8d34701",
+   "path": "sections/test_places/kurmanji.json.patch",
+   "bytes": 2562
+  },
+  "sections/test_places/sorani.json": {
+   "rev": 1,
+   "sha256": "6220b9f7a1e20f0334151190830e60433d8a8265c1c52b16e6bf7150c1d18702",
+   "path": "sections/test_places/sorani.json.patch",
+   "bytes": 3574
+  },
+  "sections/test_proverbs/kurmanji.json": {
+   "rev": 1,
+   "sha256": "11a5255e62cfc023c63ff5a272fa69114495e65b00d3f9dd725d865af4f1d2f8",
+   "path": "sections/test_proverbs/kurmanji.json.patch",
+   "bytes": 1157
+  },
+  "sections/test_proverbs/sorani.json": {
+   "rev": 1,
+   "sha256": "a916ba4693b17392d76fa9438ff3ae7389f746533f014f7cbe723599bbe49477",
+   "path": "sections/test_proverbs/sorani.json.patch",
+   "bytes": 1296
   }
  }
 }
