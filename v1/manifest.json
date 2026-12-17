@@ -1,0 +1,42 @@
+{
+ "base": 1,
+ "rev": 1,
+ "files": {
+  "sorani/glossary.json": {
+   "rev": 1,
+   "sha256": "c05dcf31997abdb1f40b56a213b8b61fd1d530c145b88094937d24829ae09dd8",
+   "path": "sorani/glossary.json.patch",
+   "bytes": 906
+  },
+  "sorani/gulcin.json": {
+   "rev": 1,
+   "sha256": "7372bc6e87364312de62c69d6e5ec1fd0de397799454879686d0443937ca808d",
+   "path": "sorani/gulcin.json.patch",
+   "bytes": 284
+  },
+  "sorani/learn.json": {
+   "rev": 1,
+   "sha256": "29f4117da3280d1794f5f4e30d6cc042fcde450c46c741aedaac6ed3c8f0e341",
+   "path": "sorani/learn.json.patch",
+   "bytes": 2059
+  },
+  "kurmanji/glossary.json": {
+   "rev": 1,
+   "sha256": "142498eff177633a2f6b7c42c7a6c3d8cf2a6d0ec3f4f148e7e5c9e0b9b1f864",
+   "path": "kurmanji/glossary.json.patch",
+   "bytes": 508
+  },
+  "kurmanji/gulcin.json": {
+   "rev": 1,
+   "sha256": "0db8961b56ee693329506845606722f2de7653e3f1428e23b0ffbd93ac8b66d1",
+   "path": "kurmanji/gulcin.json.patch",
+   "bytes": 223
+  },
+  "kurmanji/learn.json": {
+   "rev": 1,
+   "sha256": "f2aaf0e5c4f293cd37727c71d1bb04cf898b7c0b34fd65dbf0a8add884f2efe7",
+   "path": "kurmanji/learn.json.patch",
+   "bytes": 1501
+  }
+ }
+}
