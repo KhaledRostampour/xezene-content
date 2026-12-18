@@ -1,0 +1,105 @@
+{
+  "features": {
+    "learn": true,
+    "gulcin": false,
+    "challenge": true,
+    "proverb_of_the_day": true,
+    "daily_event": true,
+    "mystery_box": true,
+    "new_sections": true,
+    "journey": true,
+    "life_skills": true,
+    "reminders": true,
+    "rate_popup": true,
+    "suggest_meaning": true,
+    "google_ads": true,
+    "sponsor_ads": true,
+    "advertise_with_us": true
+  },
+  "about": {
+    "developer": {
+      "show": true,
+      "name": {
+        "sorani": "خالید ڕۆستەمپوور",
+        "kurmanji": "Khaled Rostampour"
+      },
+      "role": {
+        "sorani": "دیزاین و پەرەپێدان",
+        "kurmanji": "Sêwirandin û pêşxistin"
+      },
+      "bio": {
+        "sorani": "تاقیکردنەوە ☁",
+        "kurmanji": "Ceribandin ☁"
+      },
+      "linkedin": "https://www.linkedin.com/in/khaledrostampour/"
+    },
+    "reviewer": {
+      "show": true,
+      "name": {
+        "sorani": "سومەیە کەریمی",
+        "kurmanji": "Somayeh Karimi"
+      },
+      "role": {
+        "sorani": "پێداچوونەوەی زمانی کوردی",
+        "kurmanji": "Sererastkirina zimanê kurdî"
+      },
+      "bio": {
+        "sorani": "وەرگێڕ و پسپۆڕی خۆماڵیکردنی سەربەخۆ، ئینگلیزی ⇄ کوردی",
+        "kurmanji": "Wergêr û pispora herêmîkirinê ya serbixwe, Îngilîzî ⇄ Kurdî"
+      },
+      "linkedin": "https://www.linkedin.com/in/somayeh-karimi-720380255/"
+    },
+    "more": []
+  },
+  "texts": {
+    "about_title": {
+      "sorani": "",
+      "kurmanji": ""
+    },
+    "about": {
+      "sorani": "",
+      "kurmanji": ""
+    },
+    "privacy": {
+      "sorani": "",
+      "kurmanji": ""
+    },
+    "terms": {
+      "sorani": "",
+      "kurmanji": ""
+    },
+    "contact": {
+      "sorani": "",
+      "kurmanji": ""
+    }
+  },
+  "links": {
+    "email": "",
+    "whatsapp": "",
+    "website": "",
+    "instagram": "",
+    "privacy_url": "",
+    "terms_url": ""
+  },
+  "announcement": {
+    "enabled": true,
+    "id": "test-1",
+    "dialects": [
+      "sorani",
+      "kurmanji"
+    ],
+    "title": {
+      "sorani": "سڵاو!",
+      "kurmanji": "Silav!"
+    },
+    "body": {
+      "sorani": "سوپاس کە یاری بە خەزێنە دەکەیت. بەم زووانە بەشی نوێ دێت.",
+      "kurmanji": "Spas ku tu bi Xezêneyê dilîzî. Di demeke nêzîk de beşên nû tên."
+    },
+    "button": {
+      "sorani": "باشە",
+      "kurmanji": "Baş e"
+    },
+    "url": ""
+  }
+}
