@@ -34,7 +34,7 @@ Rules the app follows:
 
 **life_skills.json**: `id`, `icon` (lightbulb, psychology, favorite, ...), `colors` (two colours), then `sorani` and `kurmanji`, each with `title`, `tagline`, `why`, `tip1`, `tip2`, `tip3`, `source`.
 
-**sections.json** (new buttons on the home screen): `id`, `template` (`quiz` or `cards`), `icon` (quiz, trophy, history, book, flower, star, lightbulb, nature, mountain, map, world, music, art, food, sport, health, child, family, animal, space, tech, math, language, chat, person, calendar, celebration, heart, school, puzzle), `color` (like `#C0392B`), `dialects`, `title` and `subtitle` per dialect, and `items` per dialect: questions in the challenge.json format (quiz) or cards in the gulcin.json format (cards).
+**sections.json** (new buttons on the home screen): `id`, `template` (`quiz` or `cards`), `icon` (quiz, trophy, history, book, flower, star, lightbulb, nature, mountain, map, world, music, art, food, sport, health, child, family, animal, space, tech, math, language, chat, person, calendar, celebration, heart, school, puzzle), `color` (like `#C0392B`), `dialects`, `title` and `subtitle` per dialect, and `items` per dialect: questions in the challenge.json format (quiz), cards in the gulcin.json format (cards), or for **catalog** (a list like Pîşe, with category chips, search and a detail page): `id`, `category`, `title`, `subtitle`, `text`, `tips` (a list), `picture`, `icon`, `link`, `link_label`. Example: `kurdish_places`.
 
 ## Picture names
 

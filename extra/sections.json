@@ -1,5 +1,5 @@
 {
-  "about": "New home sections. template: quiz (questions with the letter wheel) or cards (one card per page). icon: see README. items: the questions or cards, per dialect, in the same simple format as challenge.json / gulcin.json.",
+  "about": "New home sections. template: quiz (questions with the letter wheel), cards (one card per page) or catalog (a list with categories, search and a detail page, like Pîşe). icon: see README. items: per dialect, in the format of that template (see README).",
   "items": [
     {
       "id": "kurdish_cities",
@@ -53,6 +53,80 @@
             "category": "place",
             "picture": "phase_08_lake_van",
             "fact": "Ava Gola Wanê şor e."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kurdish_places",
+      "template": "catalog",
+      "icon": "map",
+      "color": "#13804F",
+      "dialects": [
+        "sorani",
+        "kurmanji"
+      ],
+      "title": {
+        "sorani": "شوێنە جوانەکان",
+        "kurmanji": "Cihên xweşik"
+      },
+      "subtitle": {
+        "sorani": "شوێنە بەناوبانگەکانی کوردستان",
+        "kurmanji": "Cihên navdar ên Kurdistanê"
+      },
+      "items": {
+        "sorani": [
+          {
+            "id": "erbil",
+            "category": "شار",
+            "title": "قەڵای هەولێر",
+            "subtitle": "یەکێک لە کۆنترین شوێنە ئاوەدانەکانی جیهان",
+            "text": "قەڵای هەولێر لەسەر گردێکی بەرز لە ناوەڕاستی شاری هەولێرە. لە ساڵی ٢٠١٤ خرایە لیستی میراتی جیهانیی یونسکۆ.",
+            "tips": [
+              "باشترین کات بۆ سەردان بەهار و پاییزە.",
+              "لە دەوروبەری قەڵاکە بازاڕی قەیسەری هەیە."
+            ],
+            "picture": "phase_01_erbil_citadel",
+            "icon": "map"
+          },
+          {
+            "id": "van",
+            "category": "سروشت",
+            "title": "دەریاچەی وان",
+            "subtitle": "گەورەترین دەریاچەی باکووری کوردستان",
+            "text": "دەریاچەی وان ئاوەکەی سوێرە و چیای سیپان لە نزیکییەتی.",
+            "tips": [
+              "دوورگەی ئاختامار لەناو دەریاچەکەدایە."
+            ],
+            "picture": "phase_08_lake_van",
+            "icon": "nature"
+          }
+        ],
+        "kurmanji": [
+          {
+            "id": "erbil",
+            "category": "Bajar",
+            "title": "Keleha Hewlêrê",
+            "subtitle": "Yek ji kevintirîn cihên niştecihbûyî yên cîhanê",
+            "text": "Keleha Hewlêrê li ser girekî bilind li navenda bajarê Hewlêrê ye. Di sala 2014an de ket lîsteya mîrasa cîhanê ya UNESCOyê.",
+            "tips": [
+              "Dema herî baş a serdanê bihar û payîz e.",
+              "Li dora kelehê bazara Qeyseriyê heye."
+            ],
+            "picture": "phase_01_erbil_citadel",
+            "icon": "map"
+          },
+          {
+            "id": "van",
+            "category": "Xweza",
+            "title": "Gola Wanê",
+            "subtitle": "Gola herî mezin a Bakurê Kurdistanê",
+            "text": "Ava Gola Wanê şor e û Çiyayê Sîpanê li nêzîkî wê ye.",
+            "tips": [
+              "Girava Axtamarê di nav golê de ye."
+            ],
+            "picture": "phase_08_lake_van",
+            "icon": "nature"
           }
         ]
       }
