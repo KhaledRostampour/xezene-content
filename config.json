@@ -14,7 +14,8 @@
     "suggest_meaning": true,
     "google_ads": true,
     "sponsor_ads": true,
-    "advertise_with_us": true
+    "advertise_with_us": true,
+    "messages": true
   },
   "about": {
     "developer": {
@@ -80,26 +81,5 @@
     "instagram": "",
     "privacy_url": "",
     "terms_url": ""
-  },
-  "announcement": {
-    "enabled": false,
-    "id": "welcome-1",
-    "dialects": [
-      "sorani",
-      "kurmanji"
-    ],
-    "title": {
-      "sorani": "سڵاو!",
-      "kurmanji": "Silav!"
-    },
-    "body": {
-      "sorani": "سوپاس کە یاری بە خەزێنە دەکەیت. بەم زووانە بەشی نوێ دێت.",
-      "kurmanji": "Spas ku tu bi Xezêneyê dilîzî. Di demeke nêzîk de beşên nû tên."
-    },
-    "button": {
-      "sorani": "باشە",
-      "kurmanji": "Baş e"
-    },
-    "url": ""
   }
 }

@@ -1,0 +1,122 @@
+{
+  "about": "Popups to players. Guide: MESSAGES.md. enabled false = not shown. Change the id to send a message again to everyone.",
+  "messages": [
+    {
+      "id": "test-news-1",
+      "enabled": true,
+      "where": "app",
+      "after_seconds": 3,
+      "times": 1,
+      "icon": "news",
+      "color": "#7B4FD6",
+      "title": {
+        "sorani": "هەواڵی خەزێنە ☁",
+        "kurmanji": "Nûçeyên Xezêneyê ☁"
+      },
+      "body": {
+        "sorani": "ئێستا دەتوانین بێ نوێکردنەوەی ئەپ، پەیام و بەشی نوێتان بۆ بنێرین.",
+        "kurmanji": "Niha em dikarin bêyî nûkirina sepanê peyam û beşên nû ji we re bişînin."
+      },
+      "buttons": [
+        {
+          "label": {
+            "sorani": "باشە",
+            "kurmanji": "Baş e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-game-1",
+      "enabled": true,
+      "where": "game",
+      "after_steps": 2,
+      "times": 1,
+      "picture": "phase_27_newroz",
+      "color": "#C0392B",
+      "title": {
+        "sorani": "نەورۆز نزیکە ☁",
+        "kurmanji": "Newroz nêzîk e ☁"
+      },
+      "body": {
+        "sorani": "لە ٢١ی ئازاردا گەڕانێکی تایبەتی نەورۆز دێت.",
+        "kurmanji": "Di 21ê Adarê de gera taybet a Newrozê tê."
+      },
+      "buttons": [
+        {
+          "label": {
+            "sorani": "زیاتر بزانە",
+            "kurmanji": "Bêtir bizane"
+          },
+          "url": "https://github.com/KhaledRostampour/xezene-content"
+        },
+        {
+          "label": {
+            "sorani": "دواتر",
+            "kurmanji": "Paşê"
+          }
+        }
+      ]
+    },
+    {
+      "id": "example-learn",
+      "enabled": false,
+      "where": "learn",
+      "after_seconds": 2,
+      "times": 1,
+      "icon": "school",
+      "color": "#13804F",
+      "title": {
+        "sorani": "وانەی نوێ",
+        "kurmanji": "Dersa nû"
+      },
+      "body": {
+        "sorani": "وانەیەکی نوێی ئامێرە مۆسیقییەکان زیاد کرا.",
+        "kurmanji": "Dersek nû ya amûrên muzîkê hate zêdekirin."
+      }
+    },
+    {
+      "id": "example-dates",
+      "enabled": false,
+      "where": [
+        "app"
+      ],
+      "start": "2027-03-18",
+      "end": "2027-03-24",
+      "dialects": [
+        "sorani",
+        "kurmanji"
+      ],
+      "from_level": 10,
+      "to_level": 100000,
+      "times": 3,
+      "every_days": 1,
+      "priority": 5,
+      "icon": "celebration",
+      "color": "#F5B83D",
+      "title": {
+        "sorani": "نەورۆزتان پیرۆز!",
+        "kurmanji": "Newroza we pîroz be!"
+      },
+      "body": {
+        "sorani": "سوپاس کە لەگەڵ خەزێنەن.",
+        "kurmanji": "Spas ku hûn bi Xezêneyê re ne."
+      },
+      "buttons": [
+        {
+          "label": {
+            "sorani": "پەیوەندی لە واتسئەپ",
+            "kurmanji": "Têkilî bi WhatsAppê"
+          },
+          "whatsapp": "+9647500000000"
+        },
+        {
+          "label": {
+            "sorani": "داخستن",
+            "kurmanji": "Bigire"
+          }
+        }
+      ]
+    }
+  ]
+}

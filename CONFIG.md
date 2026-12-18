@@ -2,7 +2,7 @@
 
 [Edit config.json](https://github.com/KhaledRostampour/xezene-content/edit/main/config.json)
 
-The app downloads this small file every time it opens with internet (all app versions read the same file). Without internet the phone uses the last copy it got; if it never got one, everything is on. A typo in the file is ignored (the last good copy stays), and a missing or misspelled switch counts as **on**, so a mistake can never hide a section by accident.
+The app downloads this small file every time it opens with internet (all app versions read the same file). When the phone cannot read the file (no internet, blocked), **every feature is on**; texts and links from the last copy stay. A typo in the file is ignored (the last good copy stays), and a missing or misspelled switch counts as **on**, so a mistake can never hide a section by accident.
 
 Changes show on a phone the **next time the app is opened** after it downloaded them (about 5 minutes after you commit; backup mirrors up to 12 hours). To test right away: Settings → "new content", then close the app fully and open it again.
 
@@ -25,6 +25,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `google_ads` | Google AdMob ads: between levels and "watch a video for stars" |
 | `sponsor_ads` | Advertiser cards between levels (ads.json) |
 | `advertise_with_us` | "Advertise with us" link in Settings |
+| `messages` | Messages to players from messages.json |
 
 When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
 
@@ -42,6 +43,6 @@ Progress is never lost: a hidden section keeps the player's progress and comes b
 
 `email` (contact e-mail; also where word-meaning suggestions are sent), `whatsapp`, `website`, `instagram` (shown under Contact), `privacy_url`, `terms_url` (added under the privacy policy and terms).
 
-## announcement: a message to everyone, once
+## Messages to players
 
-Shown once per player when they open the app. Set `"enabled": true` to send it. To send a **new** message later, change the `id` (for example `eid-2027`); a player who saw an id never sees it again. `dialects` limits it to Sorani or Kurmanji players. `url` (optional) opens when the button is pressed.
+Popups (news, notices, greetings) are in [messages.json](https://github.com/KhaledRostampour/xezene-content/edit/main/messages.json), see [MESSAGES.md](MESSAGES.md). `"messages": false` above stops them all at once.
