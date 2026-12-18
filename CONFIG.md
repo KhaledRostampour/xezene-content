@@ -12,6 +12,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 |---|---|
 | `learn` | Learn Kurdish button on the home screen |
 | `gulcin` | Gulçin poems and sayings button |
+| `jobs` | Pîşe (jobs, careers, business ideas) button, its tour step, nudges and reminders |
 | `challenge` | Challenge button |
 | `proverb_of_the_day` | Daily proverb puzzle button |
 | `daily_event` | Daily event button |

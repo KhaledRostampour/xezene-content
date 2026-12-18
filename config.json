@@ -2,6 +2,7 @@
   "features": {
     "learn": true,
     "gulcin": true,
+    "jobs": true,
     "challenge": true,
     "proverb_of_the_day": true,
     "daily_event": true,
