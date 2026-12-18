@@ -1,7 +1,7 @@
 {
   "features": {
     "learn": true,
-    "gulcin": false,
+    "gulcin": true,
     "challenge": true,
     "proverb_of_the_day": true,
     "daily_event": true,
@@ -28,8 +28,8 @@
         "kurmanji": "Sêwirandin û pêşxistin"
       },
       "bio": {
-        "sorani": "تاقیکردنەوە ☁",
-        "kurmanji": "Ceribandin ☁"
+        "sorani": "ئەندازیاری باڵای نەرمەکاڵا لە Sojern",
+        "kurmanji": "Endezyarê payebilind ê nermalavê li Sojern"
       },
       "linkedin": "https://www.linkedin.com/in/khaledrostampour/"
     },
@@ -82,8 +82,8 @@
     "terms_url": ""
   },
   "announcement": {
-    "enabled": true,
-    "id": "test-1",
+    "enabled": false,
+    "id": "welcome-1",
     "dialects": [
       "sorani",
       "kurmanji"
