@@ -20,7 +20,7 @@ Rules the app follows:
 
 **proverbs.json** (proverb of the day): `proverb`, `clue`. Only real proverbs, written exactly.
 
-**gulcin.json** (Gulçin / گوڵچن): `id`, `text` (`\n` = new line), `author`, `work` (book, optional), `category` (poem, modern, proverb, wisdom), `picture` (optional).
+**gulcin.json** (Gulçin / گوڵچن): `id`, `text` (`\n` = new line), `author`, `work` (book, optional), `category` (poem, modern, proverb, wisdom), `picture` (optional), `english` (optional: the saying in English, shown under the Kurdish for authors who did not write in Kurdish). Only texts that are free to publish: Kurdish folk proverbs, poets who died before 1956, sayings of people who died before 1956.
 
 **learn.json** (Learn Kurdish): one item = one lesson.
 - `id`, `title`, `title_english`, `icon` (music_note, palette, restaurant, celebration, place, map, star, lightbulb, pets, nature, ...)
