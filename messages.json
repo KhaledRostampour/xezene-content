@@ -2,63 +2,6 @@
   "about": "Popups to players. Guide: MESSAGES.md. enabled false = not shown. Change the id to send a message again to everyone.",
   "messages": [
     {
-      "id": "test-news-1",
-      "enabled": true,
-      "where": "app",
-      "after_seconds": 3,
-      "times": 1,
-      "icon": "news",
-      "color": "#7B4FD6",
-      "title": {
-        "sorani": "هەواڵی خەزێنە ☁",
-        "kurmanji": "Nûçeyên Xezêneyê ☁"
-      },
-      "body": {
-        "sorani": "ئێستا دەتوانین بێ نوێکردنەوەی ئەپ، پەیام و بەشی نوێتان بۆ بنێرین.",
-        "kurmanji": "Niha em dikarin bêyî nûkirina sepanê peyam û beşên nû ji we re bişînin."
-      },
-      "buttons": [
-        {
-          "label": {
-            "sorani": "باشە",
-            "kurmanji": "Baş e"
-          }
-        }
-      ]
-    },
-    {
-      "id": "test-game-1",
-      "enabled": true,
-      "where": "game",
-      "after_steps": 2,
-      "times": 1,
-      "picture": "phase_27_newroz",
-      "color": "#C0392B",
-      "title": {
-        "sorani": "نەورۆز نزیکە ☁",
-        "kurmanji": "Newroz nêzîk e ☁"
-      },
-      "body": {
-        "sorani": "لە ٢١ی ئازاردا گەڕانێکی تایبەتی نەورۆز دێت.",
-        "kurmanji": "Di 21ê Adarê de gera taybet a Newrozê tê."
-      },
-      "buttons": [
-        {
-          "label": {
-            "sorani": "زیاتر بزانە",
-            "kurmanji": "Bêtir bizane"
-          },
-          "url": "https://github.com/KhaledRostampour/xezene-content"
-        },
-        {
-          "label": {
-            "sorani": "دواتر",
-            "kurmanji": "Paşê"
-          }
-        }
-      ]
-    },
-    {
       "id": "example-learn",
       "enabled": false,
       "where": "learn",
@@ -108,7 +51,7 @@
             "sorani": "پەیوەندی لە واتسئەپ",
             "kurmanji": "Têkilî bi WhatsAppê"
           },
-          "whatsapp": "+9647500000000"
+          "whatsapp": "+905825505772"
         },
         {
           "label": {

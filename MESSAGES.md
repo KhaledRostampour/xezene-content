@@ -29,7 +29,5 @@ Rules the app follows: at most one "app" message per app start; one message at a
 
 ## Examples in the file
 
-- `test-news-1`: on app open after 3 seconds, once.
-- `test-game-1`: after 2 crossword levels, with the Newroz picture and two buttons.
 - `example-learn` (off): when Learn opens.
 - `example-dates` (off): Newroz week, levels 10+, up to 3 times, once a day, with a WhatsApp button.
