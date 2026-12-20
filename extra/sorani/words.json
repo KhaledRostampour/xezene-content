@@ -2,10 +2,10 @@
   "about": "Meanings for crossword words. word = the Kurdish word, english = English meaning, meaning = Sorani meaning, other_dialect = the Kurmanji word. A word already in the app gets its meaning fixed; puzzles themselves (which words are in a level) still come from Claude.",
   "items": [
     {
-      "word": "ئازادیخوا",
-      "english": "freedom-loving; a freedom seeker",
-      "meaning": "کەسێک کە خەبات بۆ ئازادی دەکات",
-      "other_dialect": "azadîxwaz"
+      "word": "کەرەم",
+      "english": "Forgiveness",
+      "meaning": "بەخشین",
+      "other_dialect": "kerem"
     }
   ]
 }
