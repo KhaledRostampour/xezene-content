@@ -15,12 +15,35 @@ can take up to 12 hours). Settings, "new content", checks right away.
 | field | meaning |
 |---|---|
 | `enabled` | false = no ads at all |
-| `minLevel` | no ads before this level |
-| `minGapLevels`, `maxGapLevels` | an ad comes after a random number of finished levels in this range |
+| `minLevel` | no ads before this level (players who only use other sections: this many levels' worth of breaks) |
+| `minGapLevels`, `maxGapLevels` | an ad comes after a random number of "levels" in this range, counted over **all sections** (see below) |
 | `cooldownSeconds` | at least this long between two ads |
-| `closeButtonDelaySeconds` | seconds before the × appears |
+| `maxPerDay` | at most this many advertiser cards a day (default 8) |
+| `maxPerSession` | at most this many each time the app is opened (default 4) |
+| `sessionGraceSeconds` | no card in the first seconds after the app opens (default 90) |
+| `stepWeights` | how much a break in each section counts, in quarter levels (below) |
+| `closeButtonDelaySeconds` | seconds before the × appears: the advertiser's guaranteed view time |
 | `showSample` | true = when no advertiser fits, show the "advertise here" card |
 | `whatsappNumber`, `contactEmail` | buttons of the "advertise here" card |
+
+## Ads in every section
+
+The card only comes at a natural break, never in the middle of a puzzle, and one shared
+counter fills from every section. Default `stepWeights` (4 = one crossword level):
+
+| section | break | weight |
+|---|---|---|
+| `game` | crossword level finished | 4 |
+| `wordsearch` | word search level finished | 4 |
+| `learn` | leaving a finished lesson | 4 |
+| `challenge` | a challenge question solved | 2 |
+| `section` | a cloud section question solved, or a catalog item closed | 2 |
+| `pishe` | a career page closed | 2 |
+| `gulcin` | one Gulçin card swiped | 1 |
+
+Example: `"stepWeights": {"gulcin": 2}` makes Gulçin readers see cards twice as often.
+A popup from messages.json and an ad never come at the same break. Google ads (when on)
+stay in the crossword and word search only.
 
 ## One advertiser (inside `"campaigns": [ ... ]`, separated by commas)
 
@@ -35,6 +58,7 @@ can take up to 12 hours). Settings, "new content", checks right away.
   "maxShows": 3,
   "minGap": 5, "maxGap": 15,
   "weight": 1,
+  "sections": ["learn", "gulcin"],
   "image": "ads/bazar.webp",
   "title": {"sorani": "...", "kurmanji": "..."},
   "body":  {"sorani": "...", "kurmanji": "..."},
@@ -57,6 +81,7 @@ can take up to 12 hours). Settings, "new content", checks right away.
 | `maxShows` | at most this many times per player |
 | `minGap`, `maxGap` | after this ad, the next ad comes this many levels later |
 | `weight` | 2 = picked twice as often as others |
+| `sections` | show only in these sections: game, wordsearch, learn, challenge, gulcin, pishe, section (all cloud sections) or section:ID; leave out = everywhere |
 | `image` | `ads/name.webp` from the ads folder, or an https:// link |
 | `code` | optional promo code shown on the card (tap copies it) |
 | `buttons` | first one is green. `type`: `url`, `whatsapp`, `phone`, `email`; `value`: link, number or address; optional `message` (WhatsApp text / email subject) |
