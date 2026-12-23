@@ -83,7 +83,7 @@ stay in the crossword and word search only.
 | `minGap`, `maxGap` | after this ad, the next ad comes this many levels later |
 | `weight` | 2 = picked twice as often as others |
 | `sections` | show only in these sections: game, wordsearch, learn, challenge, gulcin, pishe, section (all cloud sections) or section:ID; leave out = everywhere |
-| `image` | `ads/name.webp` from the ads folder, or an https:// link |
+| `image` | `assets/images/ads/name.webp` (sent as an app picture, see below), `ads/name.webp` from the ads folder, or an https:// link. In app versions up to 5 a picture from `ads/` blinks during the countdown |
 | `code` | optional promo code shown on the card (tap copies it) |
 | `buttons` | first one is green. `type`: `url`, `whatsapp`, `phone`, `email`; `value`: link, number or address; optional `message` (WhatsApp text / email subject) |
 
@@ -107,3 +107,8 @@ everyone gets a fair share.
 ## The "advertise here" card next to real advertisers
 `showSample` only fills breaks where no advertiser fits. To keep the card in the rotation while
 advertisers run, ads.json has it as a campaign of its own (`advertise_here`).
+
+## Pictures that don't blink in app versions up to 5
+Put the picture in `v1/assets/images/ads/` and add it to `"assets"` in `v1/manifest.json` (rev, sha256, bytes),
+wait until that is live, then point `image` to `assets/images/ads/name.webp`. Ask Claude to do it.
+The app repository keeps a copy in `assets/images/ads/`: `make_patch.py` removes pictures it doesn't find there.
