@@ -76,7 +76,7 @@ stay in the crossword and word search only.
 | `active` | false = paused |
 | `dialects` | only these players (`sorani`, `kurmanji`); leave out for both |
 | `dialectWeight` | both, but more often for one: `{"kurmanji": 3, "sorani": 1}`; 0 = never |
-| `start`, `end` | dates it runs (YYYY-MM-DD) |
+| `start`, `end` | first and last day it runs (YYYY-MM-DD, by the phone's date, also offline). Leave `end` out = no end |
 | `fromLevel`, `toLevel` | only players on these levels |
 | `maxShows` | at most this many times per player |
 | `minGap`, `maxGap` | after this ad, the next ad comes this many levels later |
@@ -102,3 +102,7 @@ everyone gets a fair share.
   the advertiser's own tracking link) as the button value.
 - Exact "how many people saw it" needs a small counter server; ask Claude if you want one later
   (a free Cloudflare Worker is enough).
+
+## The "advertise here" card next to real advertisers
+`showSample` only fills breaks where no advertiser fits. To keep the card in the rotation while
+advertisers run, ads.json has it as a campaign of its own (`advertise_here`).
