@@ -1,6 +1,6 @@
 {
  "base": 1,
- "rev": 7,
+ "rev": 8,
  "files": {
   "sorani/levels.json": {
    "rev": 2,
@@ -15,5 +15,16 @@
    "bytes": 9656
   }
  },
- "assets": {}
+ "assets": {
+  "assets/images/ads/darjin_1.webp": {
+   "rev": 1,
+   "sha256": "b8847d2ac8600f9fd43ea0c6057c2e338ceb2e13443462be56865aabbc8dc182",
+   "bytes": 28790
+  },
+  "assets/images/ads/fardindiet_1.webp": {
+   "rev": 1,
+   "sha256": "c7011281c70f71ad64023e307bb06df9d18f55757cc3a0a4124a262c984df330",
+   "bytes": 23186
+  }
+ }
 }
