@@ -1,5 +1,5 @@
 {
-  "about": "Meanings for crossword words. word = the Kurdish word, english = English meaning, meaning = Kurmanji meaning, other_dialect = the Sorani word.",
+  "about": "Meanings for crossword words. word = the Kurdish word, english = English meaning, meaning = Kurmanji meaning, other_dialect = the Sorani word. A word already in the app gets its meaning fixed. To fix a word that is WRITTEN wrong in the game: word = the right spelling, wrong_word = exactly how the game shows it now; every puzzle with it is changed.",
   "items": [
     {
       "word": "abanoz",

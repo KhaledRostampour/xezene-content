@@ -16,7 +16,7 @@ To test on your phone: open the app, Settings → "new content" (or open it, wai
 
 | Section | Sorani | Kurmanji |
 |---|---|---|
-| Word meanings (crossword) | [sorani/words.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/sorani/words.json) | [kurmanji/words.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/kurmanji/words.json) |
+| Word meanings and spelling corrections (crossword, word search) | [sorani/words.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/sorani/words.json) | [kurmanji/words.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/kurmanji/words.json) |
 | Challenge questions | [sorani/challenge.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/sorani/challenge.json) | [kurmanji/challenge.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/kurmanji/challenge.json) |
 | Proverb of the day | [sorani/proverbs.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/sorani/proverbs.json) | [kurmanji/proverbs.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/kurmanji/proverbs.json) |
 | Gulçin poems and sayings | [sorani/gulcin.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/sorani/gulcin.json) | [kurmanji/gulcin.json](https://github.com/KhaledRostampour/xezene-content/edit/main/extra/kurmanji/gulcin.json) |

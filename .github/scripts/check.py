@@ -21,6 +21,12 @@ for p in sorted(pathlib.Path('.').rglob('*.json')):
         for f in need:
             if not it.get(f):
                 bad.append(f'{p} item {i}: "{f}" is missing')
+        if p.name == 'words.json' and 'wrong_word' in it:
+            right, wrong = str(it.get('word', '')).strip(), str(it['wrong_word']).strip()
+            if not wrong or right == wrong:
+                bad.append(f'{p} item {i}: wrong_word must be the wrong spelling the game shows now (word = the right one)')
+            if ' ' in right or ' ' in wrong or not 3 <= len(right) <= 10:
+                bad.append(f'{p} item {i}: to correct a spelling, word and wrong_word must be one word each, word with 3-10 letters')
         if p.name == 'challenge.json':
             a = str(it.get('answer', '')).strip()
             if ' ' in a or not 2 <= len(a) <= 10:

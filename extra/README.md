@@ -14,7 +14,19 @@ Rules the app follows:
 **sorani/words.json, kurmanji/words.json** (meanings shown in the crossword's word list)
 - `word` the Kurdish word (Kurmanji in normal or capital letters, both work)
 - `english`, `meaning` (in the same dialect), `other_dialect` (the word in the other dialect)
-- Adding a meaning does not put a word into a puzzle. New puzzle levels come from Claude.
+- `wrong_word` (only to correct a spelling): the word exactly as the game shows it now. `word` is then the right spelling.
+  Every crossword and word search level with the wrong word is changed to the right one, with the letters it needs, and players keep their progress. Example:
+
+      {
+        "word": "کەرەم",
+        "wrong_word": "کەرم",
+        "english": "Forgiveness",
+        "meaning": "بەخشین",
+        "other_dialect": "kerem"
+      }
+
+  Both must be one word without spaces; `word` needs 3 to 10 letters. If the right word is already in the same level, or there is no room for it, the wrong word is taken out of that level. Leave the item in the file: deleting it brings the old spelling back. Works in app versions after 1.0.0 (3); for older ones Claude has to publish the changed levels.
+- Without `wrong_word`, an item only changes or adds a meaning. Adding a meaning does not put a word into a puzzle. New puzzle levels come from Claude.
 
 **challenge.json** (Pêşbazî / پێشبڕکێ): `id`, `question`, `answer` (one word, 2 to 10 letters), `category` (place, history, culture, nature, people, language, food, music), `level` (easy, medium, hard), `picture` (optional, a name like `phase_27_newroz`), `fact` (shown after solving), `info` (longer text, optional). New questions come after the built-in ones.
 
