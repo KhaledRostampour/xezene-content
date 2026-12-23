@@ -1,8 +1,9 @@
 {
-  "about": "Meanings for crossword words. word = the Kurdish word, english = English meaning, meaning = Sorani meaning, other_dialect = the Kurmanji word. A word already in the app gets its meaning fixed; puzzles themselves (which words are in a level) still come from Claude.",
+  "about": "Meanings for crossword words. word = the Kurdish word, english = English meaning, meaning = Sorani meaning, other_dialect = the Kurmanji word. A word already in the app gets its meaning fixed. To fix a word that is WRITTEN wrong in the game: word = the right spelling, wrong_word = exactly how the game shows it now; every puzzle with it is changed.",
   "items": [
     {
       "word": "کەرەم",
+      "wrong_word": "کەرم",
       "english": "Forgiveness",
       "meaning": "بەخشین",
       "other_dialect": "kerem"
