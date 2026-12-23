@@ -28,11 +28,11 @@
       "buttons": [
         {
           "type": "url",
-          "value": "https://www.instagram.com/darjn_art/",
+          "value": "https://www.instagram.com/darjin_art/",
           "track": false,
           "label": {
-            "sorani": "ئینستاگرام: darjn_art",
-            "kurmanji": "Instagram: darjn_art"
+            "sorani": "ئینستاگرام: darjin_art",
+            "kurmanji": "Instagram: darjin_art"
           }
         }
       ]
