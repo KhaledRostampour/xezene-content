@@ -9,5 +9,99 @@
   "showSample": true,
   "whatsappNumber": "+905825505772",
   "contactEmail": "xezene24@gmail.com",
-  "campaigns": []
+  "campaigns": [
+    {
+      "id": "darjin_dec26",
+      "active": true,
+      "minGap": 5,
+      "maxGap": 8,
+      "weight": 1,
+      "image": "ads/darjin_1.webp",
+      "title": {
+        "sorani": "دارژین، هونەری دار",
+        "kurmanji": "Darjin, hunera darî"
+      },
+      "body": {
+        "sorani": "ئاباژوور، ئاوێنە، گوڵدان و دیکۆری جوان لە دار دروست دەکەین و داواکاری تایبەتیش وەردەگرین. لە عێراق و ئێران دەیفرۆشین، بۆ شوێنی تریش نامەمان بۆ بنێرە.",
+        "kurmanji": "Em ji darê abajûr, neynik, guldank û xemlên malê yên xweşik çêdikin û daxwazên taybet jî werdigirin. Em li Iraq û Îranê difiroşin, ji bo cihên din jî ji me re peyamê bişîne."
+      },
+      "buttons": [
+        {
+          "type": "url",
+          "value": "https://www.instagram.com/darjn_art/",
+          "track": false,
+          "label": {
+            "sorani": "ئینستاگرام: darjn_art",
+            "kurmanji": "Instagram: darjn_art"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fardindiet_dec26",
+      "active": true,
+      "start": "2026-12-23",
+      "end": "2027-01-23",
+      "minGap": 5,
+      "maxGap": 8,
+      "weight": 1,
+      "image": "ads/fardindiet_1.webp",
+      "title": {
+        "sorani": "ڕاوێژی خۆراک لە بانە",
+        "kurmanji": "Şêwra xwarinê li Baneyê"
+      },
+      "body": {
+        "sorani": "قەڵەوی و کەمکردنەوەی کێش، زیادکردنی کێش، گەشەی منداڵان، شیکاریی لەش بە ئامێر، باریککردنەوەی ناوچەیی و توندکردنەوەی پێست.\nناونیشان: کوردستان، بانە",
+        "kurmanji": "Qelewî û kêmkirina kêşê, zêdekirina kêşê, mezinbûna zarokan, analîza laş bi amûran, ziravkirina herêmî û tundkirina çerm.\nNavnîşan: Kurdistan, Bane"
+      },
+      "buttons": [
+        {
+          "type": "url",
+          "value": "https://www.instagram.com/fardindiet/",
+          "track": false,
+          "label": {
+            "sorani": "ئینستاگرام: fardindiet",
+            "kurmanji": "Instagram: fardindiet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advertise_here",
+      "active": true,
+      "weight": 1,
+      "image": "assets/images/phases/phase_11_gali_ali_beg.webp",
+      "title": {
+        "sorani": "شوێنی ڕیکلامەکەت لێرەیە!",
+        "kurmanji": "Cihê reklama te li vir e!"
+      },
+      "body": {
+        "sorani": "بزنس، فرۆشگا یان بۆنەکەت بە هەزاران یاریکەری کورد بناسێنە لە کوردستان و دەرەوەی وڵات.",
+        "kurmanji": "Karsazî, firoşgeh an çalakiya xwe bi hezaran lîstikvanên kurd li Kurdistanê û diyasporayê bide nasîn."
+      },
+      "buttons": [
+        {
+          "type": "whatsapp",
+          "value": "+905825505772",
+          "label": {
+            "sorani": "پەیوەندی لە واتسئەپ",
+            "kurmanji": "Têkilî bi WhatsAppê"
+          },
+          "message": {
+            "sorani": "سڵاو، دەمەوێت زانیاری وەربگرم دەربارەی دانانی ڕیکلام لە یاری خەزێنە.",
+            "kurmanji": "Silav, ez dixwazim derbarê danîna reklamê di lîstika Xezêneyê de agahî bistînim."
+          }
+        },
+        {
+          "type": "email",
+          "value": "xezene24@gmail.com",
+          "label": {
+            "sorani": "ناردنی ئیمەیڵ",
+            "kurmanji": "E-nameyê bişîne"
+          },
+          "message": "Xezêne ad inquiry"
+        }
+      ]
+    }
+  ]
 }
