@@ -18,6 +18,7 @@ can take up to 12 hours). Settings, "new content", checks right away.
 | `minLevel` | no ads before this level (players who only use other sections: this many levels' worth of breaks) |
 | `minGapLevels`, `maxGapLevels` | an ad comes after a random number of "levels" in this range, counted over **all sections** (see below) |
 | `cooldownSeconds` | at least this long between two ads |
+| `quietLevels` | after any card (ad, life skill or message) no other card for this many levels (default 5, app version 5 and later) |
 | `maxPerDay` | at most this many advertiser cards a day (default 8) |
 | `maxPerSession` | at most this many each time the app is opened (default 4) |
 | `sessionGraceSeconds` | no card in the first seconds after the app opens (default 90) |
