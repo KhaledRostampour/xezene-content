@@ -1,18 +1,18 @@
 {
  "base": 1,
- "rev": 9,
+ "rev": 10,
  "files": {
   "sorani/levels.json": {
-   "rev": 3,
-   "sha256": "0043a0b16ba6d238493845f4a77b07aabfbad8e36f64ed2017e02c75eaa582ef",
+   "rev": 4,
+   "sha256": "b9bd21c662a0a10d0003c5ff42f95065e66369daaa9d3fdcbba944ee4a82bcb0",
    "path": "sorani/levels.json.patch",
-   "bytes": 118476
+   "bytes": 188612
   },
   "sorani/wordsearch.json": {
-   "rev": 2,
-   "sha256": "33179af392b8ad6c195861a7f4c38333b0bae24fef94aa31b04b49a178af7d22",
+   "rev": 3,
+   "sha256": "d9f71e5649649754d302a77b376b3213099355ec656bfd8da336c5d5bcecae0d",
    "path": "sorani/wordsearch.json.patch",
-   "bytes": 9656
+   "bytes": 22920
   }
  },
  "assets": {
