@@ -26,6 +26,90 @@
       "english": "hen, chicken",
       "meaning": "مێینەی کەڵەشێر، باڵندەیەکی ماڵییە کە هێلکە دەکات",
       "other_dialect": "mirîşk"
+    },
+    {
+      "word": "کیسەڵ",
+      "english": "tortoise",
+      "meaning": "جۆرێکی گیانەوەرانە",
+      "other_dialect": "req"
+    },
+    {
+      "word": "پاشا",
+      "english": "king",
+      "meaning": "فەرمانڕەوای وڵاتی پاشایەتی",
+      "other_dialect": "padîşah; qiral"
+    },
+    {
+      "word": "پاشان",
+      "english": "then, afterwards",
+      "meaning": "ئەنجامدانی شتێک لەدوای شتێکی تر / پاشان یان دواتر",
+      "other_dialect": "paşê"
+    },
+    {
+      "word": "ڕێز",
+      "english": "respect, honor",
+      "meaning": "حورمەت و بەهادان بە کەسێک",
+      "other_dialect": "rêz; hurmet"
+    },
+    {
+      "word": "ھان",
+      "english": "encouragement",
+      "meaning": "هاندان",
+      "other_dialect": "cisaretdanî"
+    },
+    {
+      "word": "ڕەو",
+      "english": "going, running, movement",
+      "meaning": "ڕۆیشتن و جووڵە؛ هەروەها پۆلی باڵندە",
+      "other_dialect": "çûn; bezîn; tevger"
+    },
+    {
+      "word": "درەنگ",
+      "english": "late",
+      "meaning": "گەیشتن یان ڕوودانی دوای کاتە چاوەڕوانکراوەکە، نزیک بوون لە کۆتایی ماوەیەک",
+      "other_dialect": "dereng"
+    },
+    {
+      "word": "ترش",
+      "english": "sour",
+      "meaning": "تامێکی وەک تامی لیمۆ ترش",
+      "other_dialect": "tirş"
+    },
+    {
+      "word": "پەی",
+      "english": "sinew, tendon; trace (in بە پەیدا)",
+      "meaning": "ژێ و پەیوەندی ماسولکە بە ئێسکەوە؛ هەروەها شوێن پێ",
+      "other_dialect": "masûlkeya girêder"
+    },
+    {
+      "word": "کەرت",
+      "english": "section, part",
+      "meaning": "یەک یان چەند بەش کە بە یەکەوە کۆ دەبنەوە و تەواوەتی شتێک پێک دێنن / بەشێکی خۆپارێزی بەرهەمێکی گەورەتر (نووسراو یان مووسیقایی)",
+      "other_dialect": "kerte; beş"
+    },
+    {
+      "word": "زان",
+      "english": "knowing (as in زمانزان); labour (giving birth)",
+      "meaning": "ڕەگی زانین، وەک لە زمانزان؛ هەروەها منداڵبوون",
+      "other_dialect": "zanîn"
+    },
+    {
+      "word": "نان",
+      "english": "bread; (also) to put",
+      "meaning": "خۆراکێکی ئارد و ئاوە کە لە تەنوور یان ساج دەبرژێت",
+      "other_dialect": "nan"
+    },
+    {
+      "word": "تام",
+      "english": "taste",
+      "meaning": "تاقی کردنەوە و تام کردنی خواردەمەنی",
+      "other_dialect": "tam"
+    },
+    {
+      "word": "ماسی",
+      "english": "fish",
+      "meaning": "گیاندارێکی ئاوییە و تەنھا لە نێو ئاوەکاندا دەژیت / هەر جۆرە ئێسکەپەیکەری پتر خوێن ساردی ئاوی کە زۆربەیان پەڕەیان هەیە.",
+      "other_dialect": "masî"
     }
   ]
 }
