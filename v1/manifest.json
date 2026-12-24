@@ -1,12 +1,12 @@
 {
  "base": 1,
- "rev": 8,
+ "rev": 9,
  "files": {
   "sorani/levels.json": {
-   "rev": 2,
-   "sha256": "6f91398c435dc4785534574514e0ba692d65a864c983654500f5d19400d30700",
+   "rev": 3,
+   "sha256": "0043a0b16ba6d238493845f4a77b07aabfbad8e36f64ed2017e02c75eaa582ef",
    "path": "sorani/levels.json.patch",
-   "bytes": 104635
+   "bytes": 118476
   },
   "sorani/wordsearch.json": {
    "rev": 2,

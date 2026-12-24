@@ -26,6 +26,32 @@
         "tip3": "Cara din rêyeke nû biceribîne.",
         "source": "Xezêne"
       }
+    },
+    {
+      "id": "humility",
+      "icon": "emoji_people",
+      "colors": [
+        "#795548",
+        "#2B1D18"
+      ],
+      "sorani": {
+        "title": "خاکەڕایی",
+        "tagline": "داری بەردار سەری دادەنەوێنێت.",
+        "why": "کەسانی خاکەڕا زیاتر فێر دەبن، چونکە ئامادەن بڵێن «نازانم». سەرکردە باشەکان گوێ لە هەمووان دەگرن، نەک تەنها لە خۆیان.",
+        "tip1": "بە ئاسانی بڵێ: «لەوە ئاگادار نەبووم، سوپاس».",
+        "tip2": "سەرکەوتنەکانت لەگەڵ ئەوانەی یارمەتییان داویت بەش بکە.",
+        "tip3": "لە هەموو کەسێک، گەورە و بچووک، شتێک فێر ببە.",
+        "source": "ڕێکخراوی هاوکاری و گەشەپێدانی ئابووری (OECD)"
+      },
+      "kurmanji": {
+        "title": "Nefsbiçûkî",
+        "tagline": "Dara bi ber serê xwe ditewîne.",
+        "why": "Kesên nefsbiçûk bêtir fêr dibin, ji ber ku amade ne bêjin «nizanim». Rêberên baş guh didin hemûyan, ne tenê xwe.",
+        "tip1": "Bi hêsanî bêje: «ez ji vê agahdar nebûm, spas».",
+        "tip2": "Serkeftinên xwe bi kesên ku alîkariya te kirin re parve bike.",
+        "tip3": "Ji her kesî, mezin û biçûk, tiştekî fêr bibe.",
+        "source": "OECD"
+      }
     }
   ]
 }
