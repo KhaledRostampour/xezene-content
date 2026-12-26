@@ -27,7 +27,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `sponsor_ads` | Advertiser cards between levels (ads.json) |
 | `advertise_with_us` | "Advertise with us" link in Settings |
 | `messages` | Messages to players from messages.json |
-| `share_links` | The Google Play link under every shared text (since 1.2.0) |
+| `share_links` | The app's link under every shared text (since 1.2.0) |
 | `hidden_word` | "Hidden word" in With friends (since 1.2.0) |
 | `beat_my_time` | "Faster than me?" in With friends and on the finish cards of both games (since 1.2.0) |
 | `city_card` | "My city card" in With friends (since 1.2.0) |
@@ -50,7 +50,7 @@ Progress is never lost: a hidden section keeps the player's progress and comes b
 
 `email` (contact e-mail; also where word-meaning suggestions are sent), `whatsapp`, `website`, `instagram` (shown under Contact), `privacy_url`, `terms_url` (added under the privacy policy and terms).
 
-`share_link` replaces the Google Play link in shared texts, `puzzle_page` the address of the browser puzzle page (it must end with `/`). `""` keeps the ones built into the app.
+`share_link` replaces the link in shared texts (built in: the page `p/get/`, which opens the app when it is installed and otherwise leads to Google Play), `puzzle_page` the address of the browser puzzle page (it must end with `/`). `""` keeps the ones built into the app.
 
 ## The browser puzzle page
 
