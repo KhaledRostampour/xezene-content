@@ -1,0 +1,91 @@
+"""Makes the data of the browser puzzle page (docs/p/) from the app's repository, so that a link
+opens the same level and the same proverb in both.
+
+    pip install fonttools brotli
+    python3 tools/play/build.py ../kurdish-crossword
+
+Run it again after the word search levels, the proverbs (also extra/*/proverbs.json), the
+corrections in v1/ or the blocked words change. Writes:
+    docs/p/data/ws-<s|k>/<n>.json     50 word search levels per file
+    docs/p/data/proverbs-<s|k>.json   the daily proverbs, in the app's order
+    docs/p/blocked.js                 hashes of words that never open
+    docs/p/*.woff2                    the app's fonts, only the letters in use
+"""
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parents[2]
+APP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parent / "kurdish-crossword").resolve()
+OUT = HERE / "docs/p"
+PER_FILE = 50
+
+sys.path.insert(0, str(APP / "tools/crossword_generator"))
+from kurdish import normalize  # noqa: E402
+
+
+def fnv36(s):
+    """textId of the app (lib/features/friends/blocked_words.dart)."""
+    h = 0x811C9DC5
+    b = s.encode("utf-16-le")
+    for i in range(0, len(b), 2):
+        h = ((h ^ (b[i] | b[i + 1] << 8)) * 0x01000193) & 0xFFFFFFFF
+    out = ""
+    while h:
+        h, r = divmod(h, 36)
+        out = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + out
+    return out or "0"
+
+
+def dump(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+for old in (OUT / "data").glob("ws-*"):
+    shutil.rmtree(old)
+for short, d in (("s", "sorani"), ("k", "kurmanji")):
+    levels = json.loads((APP / f"assets/data/{d}/wordsearch.json").read_text(encoding="utf-8"))
+    patch = HERE / f"v1/{d}/wordsearch.json.patch"
+    if patch.exists():
+        p = json.loads(patch.read_text(encoding="utf-8"))
+        assert set(p) <= {"key", "upsert", "remove"} and p["key"] == "n" and not p.get("remove"), f"unknown patch: {set(p)}"
+        at = {lv["n"]: i for i, lv in enumerate(levels)}
+        for lv in p["upsert"]:
+            if lv["n"] in at:
+                levels[at[lv["n"]]] = lv
+            else:
+                levels.append(lv)
+    assert [lv["n"] for lv in levels] == list(range(1, len(levels) + 1))
+    for i in range(0, len(levels), PER_FILE):
+        dump(OUT / f"data/ws-{short}/{i // PER_FILE}.json", [{"s": lv["s"], "g": lv["g"], "w": lv["w"]} for lv in levels[i : i + PER_FILE]])
+
+    proverbs = json.loads((APP / f"assets/data/{d}/proverbs.json").read_text(encoding="utf-8"))
+    extra = HERE / f"extra/{d}/proverbs.json"
+    for x in json.loads(extra.read_text(encoding="utf-8"))["items"] if extra.exists() else []:
+        text = x.get("proverb", "").strip()
+        if not text:
+            continue
+        item = {"text": text, "clue": x.get("clue", "").strip(), "words": [w for w in (normalize(w, d) for w in text.split()) if w]}
+        same = [i for i, q in enumerate(proverbs) if q["text"] == text]
+        if same:
+            proverbs[same[0]] = item
+        else:
+            proverbs.append(item)
+    dump(OUT / f"data/proverbs-{short}.json", [{"id": fnv36(q["text"]), **q} for q in proverbs])
+    print(d, len(levels), "levels,", len(proverbs), "proverbs")
+
+hashes = re.findall(r"0x[0-9a-f]{8}", (APP / "lib/features/friends/blocked_words.dart").read_text(encoding="utf-8").split("const _blocked", 1)[1])
+(OUT / "blocked.js").write_text("// Made by tools/play/build.py. Hashes of crude words, see play.js.\nconst BLOCKED = new Set([" + ",".join(str(int(h, 16)) for h in hashes) + "]);\n")
+print(len(hashes), "blocked words")
+
+FONTS = {
+    "vazirmatn": ("Vazirmatn-Variable.ttf", "U+0020-007E,U+00AB,U+00BB,U+00B7,U+2022,U+060C,U+061B,U+061F,U+0621-064A,U+0660-0669,U+067E,U+0686,U+0695,U+0698,U+06A4,U+06A9,U+06AF,U+06B5,U+06BE,U+06C1,U+06C6,U+06CC,U+06CE,U+06D5,U+200C-200F,U+2068,U+2069"),
+    "nunito": ("Nunito-Variable.ttf", "U+0020-007E,U+00A0-017F,U+2013,U+2019,U+2022,U+2026"),
+}
+for name, (file, letters) in FONTS.items():
+    subprocess.run([sys.executable, "-m", "fontTools.subset", str(APP / "assets/fonts" / file), f"--unicodes={letters}", "--flavor=woff2", "--layout-features=*", f"--output-file={OUT / (name + '.woff2')}"], check=True)
+shutil.copy(APP / "assets/fonts/OFL.txt", OUT / "OFL.txt")

@@ -16,7 +16,11 @@
     "google_ads": true,
     "sponsor_ads": true,
     "advertise_with_us": true,
-    "messages": true
+    "messages": true,
+    "share_links": true,
+    "hidden_word": true,
+    "beat_my_time": true,
+    "city_card": true
   },
   "about": {
     "developer": {
@@ -81,6 +85,8 @@
     "website": "",
     "instagram": "",
     "privacy_url": "https://khaledrostampour.github.io/xezene-content/privacy.html",
-    "terms_url": ""
+    "terms_url": "",
+    "share_link": "",
+    "puzzle_page": ""
   }
 }
