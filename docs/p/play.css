@@ -36,6 +36,7 @@ footer a{color:var(--gold);font-weight:800;display:inline-block;padding:8px}
 .wheel{position:relative;width:min(76vw,var(--w,300px),42dvh);aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffffffd6,#ffffffc2);border:1.5px solid #fff;box-shadow:0 8px 24px #0005;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;direction:ltr}
 .wheel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wheel i{position:absolute;width:22%;height:22%;margin:-11%;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:min(9.5vw,calc(var(--w,300px)*.127),5.4dvh);line-height:1;color:#1e293b;pointer-events:none;transition:background .12s,color .12s,left .35s,top .35s}
+.wheel i.many{width:19%;height:19%;margin:-9.5%}
 .wheel i.on{background:var(--gold2);color:#fff}
 .round{position:absolute;inset-inline-end:0;bottom:0;width:50px;height:50px;border-radius:50%;border:1.5px solid #ffffff59;background:#0f1724;font-size:22px;cursor:pointer;display:grid;place-items:center;color:var(--gold)}
 .round svg{width:26px;height:26px;fill:currentColor}
@@ -84,3 +85,14 @@ footer a{color:var(--gold);font-weight:800;display:inline-block;padding:8px}
 .lead+.btn{margin-top:6px}
 .squares.many{font-size:22px;letter-spacing:1px}
 @media (max-height:620px){.card{padding:9px 14px}.card h1{font-size:16px}.words{padding:6px;gap:4px}.words span{font-size:13px;padding:0 9px}.preview{height:38px;font-size:20px}.preview span{min-height:34px;line-height:34px}.tiles{padding:6px 0}.grid{width:min(100%,calc(100dvh - 276px))}}
+#langs a{border-radius:99px;background:linear-gradient(#ffd27a,var(--gold) 60%);color:var(--brown);font-weight:900;font-size:14px;padding:7px 14px;min-height:36px;text-decoration:none;white-space:nowrap}
+.greet.long{font-size:18px;line-height:1.5}
+.greet{overflow-wrap:anywhere}
+.small{color:var(--soft);font-weight:800;font-size:14px}
+.crossbox{flex:1;width:100%;min-height:150px;position:relative;margin:4px 0}
+.crossbox~.wheelrow .wheel{width:min(76vw,300px,38dvh)}
+.cross{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:grid;gap:4px;direction:ltr}
+.cross .tile{border-radius:18%;background:#ffffff38}
+.cross .tile.on{background:linear-gradient(#f2b14e,var(--gold2));border-color:#ffe0a3;color:#fff}
+.get img{border-radius:24px;margin-top:6px}
+.get .quiet{display:inline-block;margin-top:8px}

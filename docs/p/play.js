@@ -6,7 +6,7 @@
 // ---------- the text of a link ----------
 const KMR_LOW = "abcçdeêfghiîjklmnopqrsştuûvwxyz", KMR_UP = "ABCÇDEÊFGHIÎJKLMNOPQRSŞTUÛVWXYZ";
 const CKB = new Set("ئابپتجچحخدرڕزژسشعغفڤقکگلڵمنھەوۆیێ");
-const MAX_SECONDS = 3599, MAX_NAME = 18, GREETINGS = 9, PER_FILE = 50;
+const MAX_SECONDS = 3599, MAX_NAME = 18, MAX_MESSAGE = 120, GREETINGS = 9, PER_FILE = 50;
 
 function textHash(s) {
   let h = 0x811c9dc5;
@@ -31,18 +31,22 @@ function normalize(text, d) {
 
 function wordOk(word, d) {
   const g = [...word];
-  return g.length >= 3 && g.length <= 8 && normalize(word, d) === word && new Set(g).size > 1 && !BLOCKED.has(textHash(word));
+  return g.length >= 3 && g.length <= 10 && normalize(word, d) === word && new Set(g).size > 1 && !BLOCKED.has(textHash(word));
 }
 
-function cleanName(name) {
-  // eslint-disable-next-line no-control-regex
-  const t = name.replace(/[|<>/:@\\\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim();
+// eslint-disable-next-line no-control-regex
+const UNSEEN = /[|<>\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+function clean(text, max) {
+  const t = text.replace(UNSEEN, " ").replace(/\s+/g, " ").trim();
   for (const w of t.split(" ")) for (const d of "sk") {
     const n = normalize(w, d);
     if (n.length > 1 && BLOCKED.has(textHash(n))) return "";
   }
-  return [...t].slice(0, MAX_NAME).join("").trim();
+  return [...t].slice(0, max).join("").trim();
 }
+const cleanName = (name) => clean(name.replace(/[/:@\\]/g, " "), MAX_NAME);
+/** A message in the sender's own words: one line, no web addresses. */
+const cleanMessage = (text) => clean(text.replace(/\w*:\/\/|www\./gi, " "), MAX_MESSAGE);
 
 function base64(text) {
   let bin = "";
@@ -51,24 +55,25 @@ function base64(text) {
 }
 
 function encode(p) {
-  const f = p.kind === "w" ? [p.word, p.greeting, cleanName(p.from)] : p.kind === "t" ? [p.level, p.seconds, cleanName(p.from)] : [p.id];
+  const own = p.kind === "w" && p.text ? cleanMessage(p.text) : "";
+  const f = p.kind === "w" ? [p.word, p.greeting, cleanName(p.from), ...(own ? [own] : [])] : p.kind === "t" || p.kind === "x" ? [p.level, p.seconds, cleanName(p.from)] : [p.id];
   const text = ["1", p.kind, p.d, ...f].join("|"), code = base64(text);
   return /[-_]$/.test(code) ? base64(text + " ") : code;
 }
 
 function decode(code) {
-  if (!code || code.length > 600 || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
+  if (!code || code.length > 900 || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
   try {
     const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
     const f = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))).split("|");
     const [version, kind, d] = f;
     if (version !== "1" || (d !== "s" && d !== "k")) return null;
     const int = (s, min, max) => (/^\d{1,6}$/.test(s) && +s >= min && +s <= max ? +s : null);
-    if (kind === "w" && f.length === 6) {
+    if (kind === "w" && (f.length === 6 || f.length === 7)) {
       const greeting = int(f[4], 0, GREETINGS - 1);
-      return greeting === null || !wordOk(f[3], d) ? null : { kind, d, word: f[3], greeting, from: cleanName(f[5]) };
+      return greeting === null || !wordOk(f[3], d) ? null : { kind, d, word: f[3], greeting, from: cleanName(f[5]), text: f.length === 7 ? cleanMessage(f[6]) : "" };
     }
-    if (kind === "t" && f.length === 6) {
+    if ((kind === "t" || kind === "x") && f.length === 6) {
       const level = int(f[3], 1, 99999), seconds = int(f[4], 1, MAX_SECONDS);
       return level === null || seconds === null ? null : { kind, d, level, seconds, from: cleanName(f[5]) };
     }
@@ -104,7 +109,7 @@ function start() {
       beat: "لە من خێراترە؟", calls: (n) => `${n} تۆی بۆ پێشبڕکێ بانگ کردووە`, rule: (w, t) => `هەموو ${w} وشەکە لە کەمتر لە ${t} دا بدۆزەوە.`, go: "دەست پێ بکە", you: "تۆ",
       won: "بردتەوە!", tie: "یەکسانن!", lost: "هەموو وشەکانت دۆزییەوە!", mine: (t) => `کاتی تۆ: ${t}`, again: "دووبارە هەوڵ بدە", callFriend: "هاوڕێیەک بانگ بکە", name: "ناوی خۆت",
       timeMsg: (t, l) => `⏱ هەموو وشەکانم لە ${t} دا دۆزییەوە. دەتوانیت لە من خێراتر بیت؟\n${l}`,
-      proverb: "پەندی پێشینان", today: "پەندی ئەمڕۆ", clue: "ڕێنمایی", phow: "پیتەکان ببەستەوە و وشەکانی پەندەکە بدۆزەوە", solved: "ئافەرین! پەندەکەت دۆزییەوە", line: (a, b) => `${a} لە ${b} وشە بە یەکەم هەوڵ`,
+      cross: "خاچەوشە", search: "وشە بدۆزەوە", level: (n) => `ئاستی ${n}`, proverb: "پەندی پێشینان", today: "پەندی ئەمڕۆ", clue: "ڕێنمایی", phow: "پیتەکان ببەستەوە و وشەکانی پەندەکە بدۆزەوە", solved: "ئافەرین! پەندەکەت دۆزییەوە", line: (a, b) => `${a} لە ${b} وشە بە یەکەم هەوڵ`,
       can: "تۆش دەتوانیت؟", share: "هاوبەشکردن", next: "پەندی دووەم", tomorrow: "بەیانی دوو پەندی نوێ دێن", copied: "کۆپی کرا", missing: "ئەم مەتەڵە نەدۆزرایەوە", net: "ئینتەرنێت نییە، دووبارە هەوڵ بدە", bad: "لینکەکە تەواو نییە. ئەمە پەندی ئەمڕۆیە:",
       open: "لە ئەپەکەدا بیکەرەوە", more: "هەزاران وشە و مەتەڵی کوردی، بەخۆڕایی", android: "خەزێنە ئێستا بۆ ئەندرۆیدە", hint: "یارمەتی", close: "داخستن", tag: "#پەندی_پێشینان #خەزێنە",
     },
@@ -115,7 +120,7 @@ function start() {
       beat: "Ji min zûtir e?", calls: (n) => `${n} te vedixwîne pêşbaziyê`, rule: (w, t) => `Her ${w} peyvan di kêmtirî ${t} de bibîne.`, go: "Dest pê bike", you: "Tu",
       won: "Te qezenc kir!", tie: "Wekhev in!", lost: "Te hemû peyv dîtin!", mine: (t) => `Dema te: ${t}`, again: "Dîsa biceribîne", callFriend: "Hevalekî vexwîne", name: "Navê te",
       timeMsg: (t, l) => `⏱ Min hemû peyv di ${t} de dîtin. Tu dikarî ji min zûtir bî?\n${l}`,
-      proverb: "Gotinên pêşiyan", today: "Gotina îro", clue: "Nîşan", phow: "Tîpan girêde û peyvên gotinê bibîne", solved: "Aferîn! Te gotin dît", line: (a, b) => `${a} ji ${b} peyvan di hewldana yekem de`,
+      cross: "Xaçepirs", search: "Peyvan bibîne", level: (n) => `Asta ${n}`, proverb: "Gotinên pêşiyan", today: "Gotina îro", clue: "Nîşan", phow: "Tîpan girêde û peyvên gotinê bibîne", solved: "Aferîn! Te gotin dît", line: (a, b) => `${a} ji ${b} peyvan di hewldana yekem de`,
       can: "Tu jî dikarî?", share: "Parve bike", next: "Gotina duyem", tomorrow: "Sibê du gotinên nû tên", copied: "Hat kopîkirin", missing: "Ev mamik nehat dîtin", net: "Înternet tune, dîsa biceribîne", bad: "Lînk ne temam e. Ev gotina îro ye:",
       open: "Di sepanê de veke", more: "Bi hezaran peyv û mamikên kurdî, belaş", android: "Xezêne niha ji bo Androidê ye", hint: "Alîkarî", close: "Bigire", tag: "#GotinênPêşiyan #Xezêne",
     },
@@ -222,7 +227,10 @@ function start() {
   }
   function footer(campaign, code) {
     foot.replaceChildren();
-    if (!IPHONE) foot.append(el("a", { href: appUrl(campaign, code), id: "open" }, ANDROID ? t.open : t.play));
+    if (IPHONE) return;
+    foot.append(el("a", { href: playUrl(campaign, code), id: "download" }, t.play));
+    // a phone with the app opens it by itself; chat apps with a browser of their own come here
+    if (ANDROID && code) langs.append(el("a", { href: appUrl(campaign, code), id: "open" }, t.open));
   }
 
   async function shareText(text) {
@@ -255,7 +263,7 @@ function start() {
       return [50 + 36 * Math.cos(a), 50 + 36 * Math.sin(a)];
     });
     const keys = letters.map((l, i) => {
-      const e = el("i", {}, l);
+      const e = el("i", { class: n > 8 ? "many" : "" }, l);
       e.style.left = pos[i][0] + "%";
       e.style.top = pos[i][1] + "%";
       box.append(e);
@@ -341,7 +349,7 @@ function start() {
       setTimeout(() => {
         fanfare();
         confetti();
-        popup(t.found, mark("heart"), el("p", { class: "big" }, h12(p.word)), el("p", { class: "greet" }, t.greet[p.greeting]), el("p", {}, t.sender(who(p.from))), !IPHONE && el("p", { class: "lead" }, t.back), appPart("word_done"));
+        popup(t.found, mark("heart"), el("p", { class: "big" }, h12(p.word)), el("p", { class: "greet" + ([...p.text].length > 40 ? " long" : "") }, p.text || t.greet[p.greeting]), el("p", {}, t.sender(who(p.from))), !IPHONE && el("p", { class: "lead" }, t.back), appPart("word_done"));
       }, 750);
     };
     const w = wheel(hiddenLetters(p.word), {
@@ -363,7 +371,7 @@ function start() {
     main.replaceChildren(el("div", { class: "card" }, el("h1", {}, t.from(who(p.from))), how), row, pre.box, el("div", { class: "wheelrow" }, w.box, hint));
   }
 
-  // ---------- a word search against a friend's time ----------
+  // ---------- a level against a friend's time ----------
   const load = async (path) => {
     const r = await fetch(path);
     if (r.status === 404) return null;
@@ -373,22 +381,12 @@ function start() {
 
   async function timeToBeat(p, code) {
     footer("time", code);
-    const i = p.level - 1, file = await load(`data/ws-${p.d}/${Math.floor(i / PER_FILE)}.json`);
+    const cross = p.kind === "x", i = p.level - 1, file = await load(`data/${cross ? "cw" : "ws"}-${p.d}/${Math.floor(i / PER_FILE)}.json`);
     const lv = file && file[i % PER_FILE];
     if (!lv) return failed(t.missing, "time", code);
-    const n = lv.s, grid = lv.g.map((r) => [...r]);
-    const words = lv.w.map(([word, r, c, dr, dc]) => { const k = [...word].length - 1; return { word, a: [r, c], b: [r + dr * k, c + dc * k] }; });
-    const listed = [...words].sort((a, b) => a.word.length - b.word.length || (a.word < b.word ? -1 : 1));
-    let used = 0, since = 0, timer = 0, found = [], running = false;
-    const now = () => Math.max(1, Math.floor((used + (since ? performance.now() - since : 0)) / 1000));
     const mine = el("b", {}, clock(0)), me = el("div", { class: "time me" }, el("span", {}, t.you), mine);
-    const chips = listed.map((w) => el("span", {}, w.word)), cells = el("div", { class: "cells" });
-    cells.style.gridTemplate = `repeat(${n},1fr)/repeat(${n},1fr)`;
-    const lines = svg("g"), dragLine = svg("line", { "stroke-width": ".78", "stroke-linecap": "round", opacity: "0" });
-    const board = el("div", { class: "grid" }, svg("svg", { viewBox: `0 0 ${n} ${n}` }, lines, dragLine), cells);
-    const put = (line, a, b, color) => {
-      for (const [k, v] of Object.entries({ x1: a[1] + 0.5, y1: a[0] + 0.5, x2: b[1] + 0.5, y2: b[0] + 0.5, stroke: color })) line.setAttribute(k, v);
-    };
+    let used = 0, since = 0, timer = 0, running = false;
+    const now = () => Math.max(1, Math.floor((used + (since ? performance.now() - since : 0)) / 1000));
     const show = () => { const s = now(); mine.textContent = clock(s); me.classList.toggle("late", s > p.seconds); };
     // the clock rests while the page is in the background
     const away = () => {
@@ -396,7 +394,52 @@ function start() {
       if (document.hidden) { if (since) used += performance.now() - since; since = 0; } else if (!since) since = performance.now();
     };
     document.addEventListener("visibilitychange", away);
-    stop = () => { clearInterval(timer); document.removeEventListener("visibilitychange", away); };
+    const finish = () => {
+      running = false;
+      const s = now();
+      if (since) used += performance.now() - since;
+      since = 0;
+      clearInterval(timer);
+      mine.textContent = clock(s);
+      setTimeout(() => {
+        fanfare();
+        const win = s < p.seconds;
+        if (win) confetti();
+        const name = el("input", { class: "field", maxlength: MAX_NAME, placeholder: t.name, "aria-label": t.name, autocomplete: "given-name" });
+        const box = popup(win ? t.won : s === p.seconds ? t.tie : t.lost, mark(win ? "cup" : "clock", true), el("p", { class: "greet" }, t.mine(clock(s))), el("p", {}, `${who(p.from)}: ${clock(p.seconds)}`),
+          s <= MAX_SECONDS && [name, button(t.callFriend, () => shareText(t.timeMsg(clock(s), PAGE + "#" + encode({ kind: p.kind, d: p.d, level: p.level, seconds: s, from: name.value }))), "btn blue")],
+          appPart("time_done"), button(t.again, () => begin(box), "quiet"));
+      }, 700);
+    };
+    const game = (cross ? crossBoard : searchBoard)(lv, () => running, finish);
+    stop = () => { clearInterval(timer); document.removeEventListener("visibilitychange", away); game.off(); };
+    const begin = (box) => {
+      box.remove();
+      used = 0;
+      game.reset();
+      running = true;
+      since = performance.now();
+      show();
+      clearInterval(timer);
+      timer = setInterval(show, 250);
+    };
+    main.replaceChildren(el("div", { class: "times" }, el("div", { class: "time" }, el("span", {}, who(p.from)), el("b", {}, clock(p.seconds))), me), ...game.nodes);
+    const intro = popup(t.beat, mark("clock", true), el("p", {}, el("b", {}, t.calls(who(p.from)))), el("p", { class: "small" }, `${cross ? t.cross : t.search} · ${t.level(digits(p.level))}`), el("p", {}, t.rule(digits(lv.w.length), clock(p.seconds))), button(t.go, () => begin(intro)));
+  }
+
+  /** The letters come with reset(), when the clock starts. */
+  function searchBoard(lv, running, finish) {
+    const n = lv.s, grid = lv.g.map((r) => [...r]);
+    const words = lv.w.map(([word, r, c, dr, dc]) => { const k = [...word].length - 1; return { word, a: [r, c], b: [r + dr * k, c + dc * k] }; });
+    const listed = [...words].sort((a, b) => a.word.length - b.word.length || (a.word < b.word ? -1 : 1));
+    let found = [];
+    const chips = listed.map((w) => el("span", {}, w.word)), cells = el("div", { class: "cells" });
+    cells.style.gridTemplate = `repeat(${n},1fr)/repeat(${n},1fr)`;
+    const lines = svg("g"), dragLine = svg("line", { "stroke-width": ".78", "stroke-linecap": "round", opacity: "0" });
+    const board = el("div", { class: "grid" }, svg("svg", { viewBox: `0 0 ${n} ${n}` }, lines, dragLine), cells);
+    const put = (line, a, b, color) => {
+      for (const [k, v] of Object.entries({ x1: a[1] + 0.5, y1: a[0] + 0.5, x2: b[1] + 0.5, y2: b[0] + 0.5, stroke: color })) line.setAttribute(k, v);
+    };
 
     const read = (a, b) => {
       const dr = Math.sign(b[0] - a[0]), dc = Math.sign(b[1] - a[1]), len = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
@@ -439,11 +482,11 @@ function start() {
       const a = from, b = to;
       from = null;
       dragLine.setAttribute("opacity", "0");
-      if (send && running) pick(a, b);
+      if (send && running()) pick(a, b);
     };
     board.addEventListener("pointerdown", (e) => {
       e.preventDefault();
-      if (!running || from) return;
+      if (!running() || from) return;
       const s = spot(e).map(Math.floor);
       if (s.some((x) => x < 0 || x >= n)) return;
       try { board.setPointerCapture(e.pointerId); } catch (_) { /* old browser */ }
@@ -459,40 +502,56 @@ function start() {
     });
     board.addEventListener("pointerup", () => over(true));
     board.addEventListener("pointercancel", () => over(false));
-
-    const begin = (box) => {
-      box.remove();
+    const reset = () => {
       found = [];
-      used = 0;
       lines.replaceChildren();
       chips.forEach((c) => { c.className = ""; c.style.background = ""; });
       cells.replaceChildren(...grid.flat().map((c) => el("i", {}, c)));
       cells.style.fontSize = `min(${(62 / n).toFixed(2)}cqw, 30px)`;
-      running = true;
-      since = performance.now();
-      show();
-      clearInterval(timer);
-      timer = setInterval(show, 250);
     };
-    const finish = () => {
-      running = false;
-      const s = now();
-      used += performance.now() - since;
-      since = 0;
-      clearInterval(timer);
-      mine.textContent = clock(s);
-      setTimeout(() => {
-        fanfare();
-        const win = s < p.seconds;
-        if (win) confetti();
-        const name = el("input", { class: "field", maxlength: MAX_NAME, placeholder: t.name, "aria-label": t.name, autocomplete: "given-name" });
-        const box = popup(win ? t.won : s === p.seconds ? t.tie : t.lost, mark(win ? "cup" : "clock", true), el("p", { class: "greet" }, t.mine(clock(s))), el("p", {}, `${who(p.from)}: ${clock(p.seconds)}`),
-          s <= MAX_SECONDS && [name, button(t.callFriend, () => shareText(t.timeMsg(clock(s), PAGE + "#" + encode({ kind: "t", d: p.d, level: p.level, seconds: s, from: name.value }))), "btn blue")],
-          appPart("time_done"), button(t.again, () => begin(box), "quiet"));
-      }, 700);
+    return { nodes: [el("div", { class: "card words" }, chips), el("div", { class: "tiles" }), board], reset, off() {} };
+  }
+
+  // ---------- a crossword against a friend's time ----------
+  function crossBoard(lv, running, finish) {
+    const words = lv.w.map(([word, dir, r, c]) => ({ word, cells: [...word].map((ch, i) => [ch, dir === "V" ? r + i : r, dir === "V" ? c : d === "s" ? c - i : c + i]) }));
+    const tiles = new Map(), board = el("div", { class: "cross" }), pre = preview(), row = el("div", { class: "wheelrow" });
+    const room = el("div", { class: "crossbox" }, board);
+    board.style.gridTemplate = `repeat(${lv.r},var(--t))/repeat(${lv.c},var(--t))`;
+    // the board takes the room that the wheel leaves
+    const fit = () => board.style.setProperty("--t", Math.max(12, Math.min(50, (room.clientWidth - 4 * (lv.c - 1)) / lv.c, (room.clientHeight - 4 * (lv.r - 1)) / lv.r)) + "px");
+    const watch = new ResizeObserver(fit);
+    watch.observe(room);
+    for (const w of words) for (const [, r, c] of w.cells) if (!tiles.has(r + "," + c)) {
+      const x = el("div", { class: "tile" });
+      x.style.gridArea = `${r + 1}/${c + 1}`;
+      tiles.set(r + "," + c, x);
+      board.append(x);
+    }
+    let found = new Set(), w = null;
+    const submit = (x) => {
+      if (!running()) return;
+      const hit = words.find((k) => k.word === x);
+      if (!hit) { bad(); pre.show(x, "bad"); return; }
+      if (found.has(x)) { tick(2); pre.show(x); return; }
+      found.add(x);
+      good();
+      pre.show(x, "good");
+      for (const [ch, r, c] of hit.cells) { const e = tiles.get(r + "," + c); e.textContent = ch; e.classList.add("on"); }
+      // a word can also be filled in by the ones that cross it
+      for (const k of words) if (k.cells.every(([, r, c]) => tiles.get(r + "," + c).textContent)) found.add(k.word);
+      if (found.size === words.length) finish();
     };
-    main.replaceChildren(el("div", { class: "times" }, el("div", { class: "time" }, el("span", {}, who(p.from)), el("b", {}, clock(p.seconds))), me), el("div", { class: "card words" }, chips), el("div", { class: "tiles" }), board);
-    const intro = popup(t.beat, mark("clock", true), el("p", {}, el("b", {}, t.calls(who(p.from)))), el("p", {}, t.rule(digits(words.length), clock(p.seconds))), button(t.go, () => begin(intro)));
+    const reset = () => {
+      found = new Set();
+      pre.show("");
+      for (const e of tiles.values()) { e.textContent = ""; e.classList.remove("on"); }
+      if (w) w.off();
+      w = wheel(lv.l, { change: (x) => pre.show(x), submit });
+      row.replaceChildren(w.box);
+    };
+    row.append(el("div", { class: "wheel" }));
+    return { nodes: [room, pre.box, row], reset, off() { watch.disconnect(); if (w) w.off(); } };
   }
 
   // ---------- proverbs ----------
@@ -614,7 +673,7 @@ function start() {
     window.scrollTo(0, 0);
     const failNet = () => failed(t.net, "error", code);
     if (p && p.kind === "w") hiddenWord(p, code);
-    else if (p && p.kind === "t") timeToBeat(p, code).catch(failNet);
+    else if (p && (p.kind === "t" || p.kind === "x")) timeToBeat(p, code).catch(failNet);
     else proverb(p, code, slot, message).catch(failNet);
   }
 
@@ -631,4 +690,4 @@ function start() {
   begin();
 }
 
-if (typeof module !== "undefined") module.exports = { decode, encode, hiddenLetters, textHash, cleanName, normalize };
+if (typeof module !== "undefined") module.exports = { decode, encode, hiddenLetters, textHash, cleanName, cleanMessage, normalize };
