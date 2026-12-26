@@ -31,7 +31,7 @@ function normalize(text, d) {
 
 function wordOk(word, d) {
   const g = [...word];
-  return g.length >= 3 && g.length <= 8 && normalize(word, d) === word && new Set(g).size > 1 && !BLOCKED.has(textHash(word));
+  return g.length >= 3 && g.length <= 10 && normalize(word, d) === word && new Set(g).size > 1 && !BLOCKED.has(textHash(word));
 }
 
 // eslint-disable-next-line no-control-regex
@@ -263,7 +263,7 @@ function start() {
       return [50 + 36 * Math.cos(a), 50 + 36 * Math.sin(a)];
     });
     const keys = letters.map((l, i) => {
-      const e = el("i", {}, l);
+      const e = el("i", { class: n > 8 ? "many" : "" }, l);
       e.style.left = pos[i][0] + "%";
       e.style.top = pos[i][1] + "%";
       box.append(e);

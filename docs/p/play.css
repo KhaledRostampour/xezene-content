@@ -36,6 +36,7 @@ footer a{color:var(--gold);font-weight:800;display:inline-block;padding:8px}
 .wheel{position:relative;width:min(76vw,var(--w,300px),42dvh);aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffffffd6,#ffffffc2);border:1.5px solid #fff;box-shadow:0 8px 24px #0005;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;direction:ltr}
 .wheel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wheel i{position:absolute;width:22%;height:22%;margin:-11%;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:min(9.5vw,calc(var(--w,300px)*.127),5.4dvh);line-height:1;color:#1e293b;pointer-events:none;transition:background .12s,color .12s,left .35s,top .35s}
+.wheel i.many{width:19%;height:19%;margin:-9.5%}
 .wheel i.on{background:var(--gold2);color:#fff}
 .round{position:absolute;inset-inline-end:0;bottom:0;width:50px;height:50px;border-radius:50%;border:1.5px solid #ffffff59;background:#0f1724;font-size:22px;cursor:pointer;display:grid;place-items:center;color:var(--gold)}
 .round svg{width:26px;height:26px;fill:currentColor}

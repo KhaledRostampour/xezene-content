@@ -35,6 +35,10 @@ for (let level = 1; level < 1500; level++) for (const from of ["", "سارا", "
   assert.ok(/[A-Za-z0-9]$/.test(code));
   assert.deepStrictEqual(decode(code), p);
 }
+// a wheel holds ten letters, as in the app (maxHidden in friend_link.dart)
+const ten = { kind: "w", d: "k", word: "KURDISTANÊ", greeting: 0, from: "", text: "" };
+assert.deepStrictEqual(decode(encode(ten)), ten);
+assert.strictEqual(decode(encode({ ...ten, word: "KURDISTANÊK" })), null);
 // every level and proverb of the data is there and whole
 for (const d of "sk") {
   let n = 0;
