@@ -27,8 +27,14 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `sponsor_ads` | Advertiser cards between levels (ads.json) |
 | `advertise_with_us` | "Advertise with us" link in Settings |
 | `messages` | Messages to players from messages.json |
+| `share_links` | The Google Play link under every shared text (since 1.2.0) |
+| `hidden_word` | "Hidden word" in With friends (since 1.2.0) |
+| `beat_my_time` | "Faster than me?" in With friends and on the word search finish card (since 1.2.0) |
+| `city_card` | "My city card" in With friends (since 1.2.0) |
 
 When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
+
+When `hidden_word`, `beat_my_time` and `city_card` are all false, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
 
 Progress is never lost: a hidden section keeps the player's progress and comes back as it was when you switch it on again.
 
@@ -43,6 +49,12 @@ Progress is never lost: a hidden section keeps the player's progress and comes b
 ## links
 
 `email` (contact e-mail; also where word-meaning suggestions are sent), `whatsapp`, `website`, `instagram` (shown under Contact), `privacy_url`, `terms_url` (added under the privacy policy and terms).
+
+`share_link` replaces the Google Play link in shared texts, `puzzle_page` the address of the browser puzzle page (it must end with `/`). `""` keeps the ones built into the app.
+
+## The browser puzzle page
+
+[docs/p/](docs/p) is the page behind the links that players send: https://khaledrostampour.github.io/xezene-content/p/. It is a plain page without a server; the puzzle is inside the link. Its word search levels and proverbs are made from the app by `tools/play/build.py`; run it again after the levels, the proverbs or the corrections in `v1/` change, then `node tools/play/check.js`.
 
 ## Messages to players
 
