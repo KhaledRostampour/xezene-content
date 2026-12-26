@@ -29,7 +29,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `messages` | Messages to players from messages.json |
 | `share_links` | The Google Play link under every shared text (since 1.2.0) |
 | `hidden_word` | "Hidden word" in With friends (since 1.2.0) |
-| `beat_my_time` | "Faster than me?" in With friends and on the word search finish card (since 1.2.0) |
+| `beat_my_time` | "Faster than me?" in With friends and on the finish cards of both games (since 1.2.0) |
 | `city_card` | "My city card" in With friends (since 1.2.0) |
 
 When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.

@@ -4,9 +4,10 @@ opens the same level and the same proverb in both.
     pip install fonttools brotli
     python3 tools/play/build.py ../kurdish-crossword
 
-Run it again after the word search levels, the proverbs (also extra/*/proverbs.json), the
+Run it again after the crossword or word search levels, the proverbs (also extra/*/proverbs.json), the
 corrections in v1/ or the blocked words change. Writes:
     docs/p/data/ws-<s|k>/<n>.json     50 word search levels per file
+    docs/p/data/cw-<s|k>/<n>.json     50 crossword levels per file, without the extra words
     docs/p/data/proverbs-<s|k>.json   the daily proverbs, in the app's order
     docs/p/blocked.js                 hashes of words that never open
     docs/p/*.woff2                    the app's fonts, only the letters in use
@@ -45,11 +46,8 @@ def dump(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-for old in (OUT / "data").glob("ws-*"):
-    shutil.rmtree(old)
-for short, d in (("s", "sorani"), ("k", "kurmanji")):
-    levels = json.loads((APP / f"assets/data/{d}/wordsearch.json").read_text(encoding="utf-8"))
-    patch = HERE / f"v1/{d}/wordsearch.json.patch"
+def corrected(levels, patch):
+    """The levels with a correction of v1/ applied, as the app applies it."""
     if patch.exists():
         p = json.loads(patch.read_text(encoding="utf-8"))
         assert set(p) <= {"key", "upsert", "remove"} and p["key"] == "n" and not p.get("remove"), f"unknown patch: {set(p)}"
@@ -60,8 +58,20 @@ for short, d in (("s", "sorani"), ("k", "kurmanji")):
             else:
                 levels.append(lv)
     assert [lv["n"] for lv in levels] == list(range(1, len(levels) + 1))
+    return levels
+
+
+for kind in ("ws", "cw"):
+    for old in (OUT / "data").glob(kind + "-*"):
+        shutil.rmtree(old)
+for short, d in (("s", "sorani"), ("k", "kurmanji")):
+    levels = corrected(json.loads((APP / f"assets/data/{d}/wordsearch.json").read_text(encoding="utf-8")), HERE / f"v1/{d}/wordsearch.json.patch")
     for i in range(0, len(levels), PER_FILE):
         dump(OUT / f"data/ws-{short}/{i // PER_FILE}.json", [{"s": lv["s"], "g": lv["g"], "w": lv["w"]} for lv in levels[i : i + PER_FILE]])
+    cross = corrected(json.loads((APP / f"assets/data/{d}/levels.json").read_text(encoding="utf-8")), HERE / f"v1/{d}/levels.json.patch")
+    for i in range(0, len(cross), PER_FILE):
+        part = [{"l": lv["letters"], "r": lv["rows"], "c": lv["cols"], "w": [[w["w"], w["d"], w["r"], w["c"]] for w in lv["words"]]} for lv in cross[i : i + PER_FILE]]
+        dump(OUT / f"data/cw-{short}/{i // PER_FILE}.json", part)
 
     proverbs = json.loads((APP / f"assets/data/{d}/proverbs.json").read_text(encoding="utf-8"))
     extra = HERE / f"extra/{d}/proverbs.json"
@@ -76,7 +86,7 @@ for short, d in (("s", "sorani"), ("k", "kurmanji")):
         else:
             proverbs.append(item)
     dump(OUT / f"data/proverbs-{short}.json", [{"id": fnv36(q["text"]), **q} for q in proverbs])
-    print(d, len(levels), "levels,", len(proverbs), "proverbs")
+    print(d, len(levels), "word search levels,", len(cross), "crosswords,", len(proverbs), "proverbs")
 
 hashes = re.findall(r"0x[0-9a-f]{8}", (APP / "lib/features/friends/blocked_words.dart").read_text(encoding="utf-8").split("const _blocked", 1)[1])
 (OUT / "blocked.js").write_text("// Made by tools/play/build.py. Hashes of crude words, see play.js.\nconst BLOCKED = new Set([" + ",".join(str(int(h, 16)) for h in hashes) + "]);\n")

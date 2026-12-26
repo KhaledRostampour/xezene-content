@@ -84,3 +84,12 @@ footer a{color:var(--gold);font-weight:800;display:inline-block;padding:8px}
 .lead+.btn{margin-top:6px}
 .squares.many{font-size:22px;letter-spacing:1px}
 @media (max-height:620px){.card{padding:9px 14px}.card h1{font-size:16px}.words{padding:6px;gap:4px}.words span{font-size:13px;padding:0 9px}.preview{height:38px;font-size:20px}.preview span{min-height:34px;line-height:34px}.tiles{padding:6px 0}.grid{width:min(100%,calc(100dvh - 276px))}}
+#langs a{border-radius:99px;background:linear-gradient(#ffd27a,var(--gold) 60%);color:var(--brown);font-weight:900;font-size:14px;padding:7px 14px;min-height:36px;text-decoration:none;white-space:nowrap}
+.greet.long{font-size:18px;line-height:1.5}
+.greet{overflow-wrap:anywhere}
+.small{color:var(--soft);font-weight:800;font-size:14px}
+.crossbox{flex:1;width:100%;min-height:150px;position:relative;margin:4px 0}
+.crossbox~.wheelrow .wheel{width:min(76vw,300px,38dvh)}
+.cross{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:grid;gap:4px;direction:ltr}
+.cross .tile{border-radius:18%;background:#ffffff38}
+.cross .tile.on{background:linear-gradient(#f2b14e,var(--gold2));border-color:#ffe0a3;color:#fff}
