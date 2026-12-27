@@ -69,7 +69,7 @@ for kind in ("ws", "cw", "gulcin"):
 for short, d in (("s", "sorani"), ("k", "kurmanji")):
     levels = corrected(json.loads((APP / f"assets/data/{d}/wordsearch.json").read_text(encoding="utf-8")), HERE / f"v1/{d}/wordsearch.json.patch")
     for i in range(0, len(levels), PER_FILE):
-        dump(OUT / f"data/ws-{short}/{i // PER_FILE}.json", [{"s": lv["s"], "g": lv["g"], "w": lv["w"]} for lv in levels[i : i + PER_FILE]])
+        dump(OUT / f"data/ws-{short}/{i // PER_FILE}.json", [{"g": lv["g"], "w": lv["w"]} for lv in levels[i : i + PER_FILE]])
     cross = corrected(json.loads((APP / f"assets/data/{d}/levels.json").read_text(encoding="utf-8")), HERE / f"v1/{d}/levels.json.patch")
     for i in range(0, len(cross), PER_FILE):
         part = [{"l": lv["letters"], "r": lv["rows"], "c": lv["cols"], "w": [[w["w"], w["d"], w["r"], w["c"]] for w in lv["words"]]} for lv in cross[i : i + PER_FILE]]

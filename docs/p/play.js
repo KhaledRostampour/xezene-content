@@ -704,14 +704,15 @@ function start() {
 
   /** The letters come with reset(), when the clock starts. */
   function searchBoard(lv, running, finish) {
-    const n = lv.s, grid = lv.g.map((r) => [...r]);
+    const grid = lv.g.map((r) => [...r]), rows = grid.length, cols = grid[0].length;
     const words = lv.w.map(([word, r, c, dr, dc]) => { const k = [...word].length - 1; return { word, a: [r, c], b: [r + dr * k, c + dc * k] }; });
     const listed = [...words].sort((a, b) => a.word.length - b.word.length || (a.word < b.word ? -1 : 1));
     let found = [];
     const chips = listed.map((w) => el("span", {}, w.word)), cells = el("div", { class: "cells" });
-    cells.style.gridTemplate = `repeat(${n},1fr)/repeat(${n},1fr)`;
+    cells.style.gridTemplate = `repeat(${rows},1fr)/repeat(${cols},1fr)`;
     const lines = svg("g"), dragLine = svg("line", { "stroke-width": ".78", "stroke-linecap": "round", opacity: "0" });
-    const board = el("div", { class: "grid" }, svg("svg", { viewBox: `0 0 ${n} ${n}` }, lines, dragLine), cells);
+    const board = el("div", { class: "grid" }, svg("svg", { viewBox: `0 0 ${cols} ${rows}`, preserveAspectRatio: "none" }, lines, dragLine), cells);
+    board.style.setProperty("--tall", rows / cols);
     const put = (line, a, b, color) => {
       for (const [k, v] of Object.entries({ x1: a[1] + 0.5, y1: a[0] + 0.5, x2: b[1] + 0.5, y2: b[0] + 0.5, stroke: color })) line.setAttribute(k, v);
     };
@@ -741,14 +742,14 @@ function start() {
     let from = null, to = null;
     const spot = (e) => {
       const r = cells.getBoundingClientRect();
-      return [((e.clientY - r.top) / r.height) * n, ((e.clientX - r.left) / r.width) * n];
+      return [((e.clientY - r.top) / r.height) * rows, ((e.clientX - r.left) / r.width) * cols];
     };
     const snap = (p) => {
       const dy = p[0] - from[0] - 0.5, dx = p[1] - from[1] - 0.5;
       if (dx * dx + dy * dy < 0.25) return from;
       const k = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)), dr = Math.round(Math.sin((k * Math.PI) / 4)), dc = Math.round(Math.cos((k * Math.PI) / 4));
       let len = Math.round(Math.hypot(dx, dy) / (dr && dc ? Math.SQRT2 : 1));
-      const inside = () => { const r = from[0] + dr * len, c = from[1] + dc * len; return r >= 0 && c >= 0 && r < n && c < n; };
+      const inside = () => { const r = from[0] + dr * len, c = from[1] + dc * len; return r >= 0 && c >= 0 && r < rows && c < cols; };
       while (len > 0 && !inside()) len--;
       return [from[0] + dr * len, from[1] + dc * len];
     };
@@ -763,7 +764,7 @@ function start() {
       e.preventDefault();
       if (!running() || from) return;
       const s = spot(e).map(Math.floor);
-      if (s.some((x) => x < 0 || x >= n)) return;
+      if (s[0] < 0 || s[1] < 0 || s[0] >= rows || s[1] >= cols) return;
       try { board.setPointerCapture(e.pointerId); } catch (_) { /* old browser */ }
       from = to = s;
       put(dragLine, from, to, COLORS[found.length % COLORS.length]);
@@ -782,7 +783,7 @@ function start() {
       lines.replaceChildren();
       chips.forEach((c) => { c.className = ""; c.style.background = ""; });
       cells.replaceChildren(...grid.flat().map((c) => el("i", {}, c)));
-      cells.style.fontSize = `min(${(62 / n).toFixed(2)}cqw, 30px)`;
+      cells.style.fontSize = `min(${(62 / cols).toFixed(2)}cqw, 30px)`;
     };
     return { nodes: [el("div", { class: "card words" }, chips), el("div", { class: "tiles" }), board], reset, off() {} };
   }

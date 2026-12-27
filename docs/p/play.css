@@ -70,7 +70,7 @@ footer a{color:var(--gold);font-weight:800;display:inline-block;padding:8px}
 .words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:9px}
 .words span{border:1.5px solid var(--cream2);border-radius:99px;padding:1px 12px;font-weight:800;font-size:15px}
 .words span.found{color:#fff;border-color:transparent}
-.grid{container-type:inline-size;position:relative;width:min(100%,calc(100dvh - 330px));min-width:min(100%,280px);aspect-ratio:1;background:#fffcf5;border:2px solid #fff;border-radius:18px;padding:8px;color:#1e293b;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;direction:ltr}
+.grid{container-type:inline-size;position:relative;width:min(100%,calc((100dvh - 330px)/var(--tall,1)));min-width:min(100%,290px);aspect-ratio:1/var(--tall,1);background:#fffcf5;border:2px solid #fff;border-radius:18px;padding:8px;color:#1e293b;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;direction:ltr}
 .cells{position:absolute;inset:8px;display:grid}
 .cells i{font-style:normal;font-weight:800;display:grid;place-items:center;line-height:1;pointer-events:none}
 .grid svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none}
@@ -84,7 +84,7 @@ footer a{color:var(--gold);font-weight:800;display:inline-block;padding:8px}
 .lead{margin-top:16px!important;font-weight:800}
 .lead+.btn{margin-top:6px}
 .squares.many{font-size:22px;letter-spacing:1px}
-@media (max-height:620px){.card{padding:9px 14px}.card h1{font-size:16px}.words{padding:6px;gap:4px}.words span{font-size:13px;padding:0 9px}.preview{height:38px;font-size:20px}.preview span{min-height:34px;line-height:34px}.tiles{padding:6px 0}.grid{width:min(100%,calc(100dvh - 276px))}}
+@media (max-height:620px){.card{padding:9px 14px}.card h1{font-size:16px}.words{padding:6px;gap:4px}.words span{font-size:13px;padding:0 9px}.preview{height:38px;font-size:20px}.preview span{min-height:34px;line-height:34px}.tiles{padding:6px 0}.grid{width:min(100%,calc((100dvh - 276px)/var(--tall,1)));min-width:min(100%,calc(280px/var(--tall,1)))}}
 #langs a{border-radius:99px;background:linear-gradient(#ffd27a,var(--gold) 60%);color:var(--brown);font-weight:900;font-size:14px;padding:7px 14px;min-height:36px;text-decoration:none;white-space:nowrap}
 .greet.long{font-size:18px;line-height:1.5}
 .greet{overflow-wrap:anywhere}
