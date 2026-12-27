@@ -1,8 +1,8 @@
 {
   "features": {
     "learn": true,
-    "gulcin": true,
-    "jobs": true,
+    "gulcin": false,
+    "jobs": false,
     "challenge": true,
     "proverb_of_the_day": true,
     "daily_event": true,
@@ -20,7 +20,7 @@
     "share_links": true,
     "hidden_word": true,
     "beat_my_time": true,
-    "city_card": true
+    "city_card": false
   },
   "about": {
     "developer": {

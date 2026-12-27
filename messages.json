@@ -62,7 +62,7 @@
       ]
     },
     {
-      "id": "test-app-1",
+      "id": "test-app-9",
       "where": "app",
       "after_seconds": 3,
       "times": 1,
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "id": "test-learn-1",
+      "id": "test-learn-9",
       "where": "learn",
       "after_seconds": 2,
       "times": 1,
@@ -109,7 +109,7 @@
       }
     },
     {
-      "id": "test-challenge-1",
+      "id": "test-challenge-9",
       "where": "challenge",
       "after_seconds": 2,
       "times": 1,
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "id": "test-ws-1",
+      "id": "test-ws-9",
       "where": "wordsearch",
       "after_seconds": 2,
       "times": 1,
@@ -163,7 +163,7 @@
       }
     },
     {
-      "id": "test-gulcin-1",
+      "id": "test-gulcin-9",
       "where": "gulcin",
       "after_steps": 3,
       "times": 1,
