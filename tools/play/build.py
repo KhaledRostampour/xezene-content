@@ -9,6 +9,8 @@ corrections in v1/ or the blocked words change. Writes:
     docs/p/data/ws-<s|k>/<n>.json     50 word search levels per file
     docs/p/data/cw-<s|k>/<n>.json     50 crossword levels per file, without the extra words
     docs/p/data/proverbs-<s|k>.json   the daily proverbs, in the app's order
+    docs/p/data/gulcin-<s|k>/<n>.json the poems and proverbs that can be locked, by their id
+    docs/p/emoji.js                   the pictures a proverb can be written with
     docs/p/blocked.js                 hashes of words that never open
     docs/p/*.woff2                    the app's fonts, only the letters in use
 """
@@ -61,7 +63,7 @@ def corrected(levels, patch):
     return levels
 
 
-for kind in ("ws", "cw"):
+for kind in ("ws", "cw", "gulcin"):
     for old in (OUT / "data").glob(kind + "-*"):
         shutil.rmtree(old)
 for short, d in (("s", "sorani"), ("k", "kurmanji")):
@@ -86,11 +88,26 @@ for short, d in (("s", "sorani"), ("k", "kurmanji")):
         else:
             proverbs.append(item)
     dump(OUT / f"data/proverbs-{short}.json", [{"id": fnv36(q["text"]), **q} for q in proverbs])
+    # the ones the app offers (lockable in send_poem_screen.dart), without texts of living authors
+    poems = json.loads((APP / f"assets/data/{d}/gulcin.json").read_text(encoding="utf-8"))
+    more = HERE / f"extra/{d}/gulcin.json"
+    poems += [{**g, "cat": g.get("category", "")} for g in (json.loads(more.read_text(encoding="utf-8"))["items"] if more.exists() else []) if g.get("id") and g.get("text")]
+    files = [{} for _ in range(16)]
+    for g in poems:
+        if g["cat"] in ("poem", "proverb") and not g.get("modern") and len(g["text"]) <= 220:
+            files[int(fnv36(g["id"]), 36) % 16][g["id"]] = [g["text"], g.get("author", "")]
+    for i, f in enumerate(files):
+        dump(OUT / f"data/gulcin-{short}/{i}.json", f)
+    print(d, sum(map(len, files)), "poems and proverbs that can be locked")
     print(d, len(levels), "word search levels,", len(cross), "crosswords,", len(proverbs), "proverbs")
 
 hashes = re.findall(r"0x[0-9a-f]{8}", (APP / "lib/features/friends/blocked_words.dart").read_text(encoding="utf-8").split("const _blocked", 1)[1])
 (OUT / "blocked.js").write_text("// Made by tools/play/build.py. Hashes of crude words, see play.js.\nconst BLOCKED = new Set([" + ",".join(str(int(h, 16)) for h in hashes) + "]);\n")
 print(len(hashes), "blocked words")
+
+emojis = "".join(re.findall(r"^  '([^']+)',$", (APP / "lib/features/friends/emojis.dart").read_text(encoding="utf-8"), re.M))
+(OUT / "emoji.js").write_text("// Made by tools/play/build.py from the app's emojis.dart.\nconst EMOJIS = new Set([..." + json.dumps(emojis, ensure_ascii=False) + "]);\n", encoding="utf-8")
+print(len(emojis), "pictures")
 
 FONTS = {
     "vazirmatn": ("Vazirmatn-Variable.ttf", "U+0020-007E,U+00AB,U+00BB,U+00B7,U+2022,U+060C,U+061B,U+061F,U+0621-064A,U+0660-0669,U+067E,U+0686,U+0695,U+0698,U+06A4,U+06A9,U+06AF,U+06B5,U+06BE,U+06C1,U+06C6,U+06CC,U+06CE,U+06D5,U+200C-200F,U+2068,U+2069"),

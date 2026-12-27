@@ -31,10 +31,15 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `hidden_word` | "Hidden word" in With friends (since 1.2.0) |
 | `beat_my_time` | "Faster than me?" in With friends and on the finish cards of both games (since 1.2.0) |
 | `city_card` | "My city card" in With friends (since 1.2.0) |
+| `names_crossword` | "Crossword of names" in With friends (since 1.3.0) |
+| `locked_poem` | "Locked poem" in With friends (since 1.3.0) |
+| `emoji_proverb` | "Proverb in emojis" in With friends (since 1.3.0) |
+| `group_race` | "Family race" in With friends (since 1.3.0) |
+| `party_game` | "Phone on the forehead" in With friends (since 1.3.0) |
 
 When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
 
-When `hidden_word`, `beat_my_time` and `city_card` are all false, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
+When all of the With friends switches (`hidden_word` to `party_game`) are false, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
 
 Progress is never lost: a hidden section keeps the player's progress and comes back as it was when you switch it on again.
 
