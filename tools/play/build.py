@@ -1,11 +1,11 @@
 """Makes the data of the browser puzzle page (docs/p/) from the app's repository, so that a link
 opens the same level and the same proverb in both.
 
-    pip install fonttools brotli
+    pip install fonttools brotli    (and Dart, "dart" of the Flutter SDK)
     python3 tools/play/build.py ../kurdish-crossword
 
 Run it again after the crossword or word search levels, the proverbs (also extra/*/proverbs.json), the
-corrections in v1/ or the blocked words change. Writes:
+corrections in v1/ and extra/*/words.json or the blocked words change. Writes:
     docs/p/data/ws-<s|k>/<n>.json     50 word search levels per file
     docs/p/data/cw-<s|k>/<n>.json     50 crossword levels per file, without the extra words
     docs/p/data/proverbs-<s|k>.json   the daily proverbs, in the app's order
@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parents[2]
 APP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parent / "kurdish-crossword").resolve()
@@ -55,6 +56,9 @@ def corrected(levels, patch):
         assert set(p) <= {"key", "upsert", "remove"} and p["key"] == "n" and not p.get("remove"), f"unknown patch: {set(p)}"
         at = {lv["n"]: i for i, lv in enumerate(levels)}
         for lv in p["upsert"]:
+            # square tables for older versions; the app keeps its own, taller ones (content_store.dart)
+            if "s" in lv and "g" in lv and lv["n"] in at and "s" not in levels[at[lv["n"]]]:
+                continue
             if lv["n"] in at:
                 levels[at[lv["n"]]] = lv
             else:
@@ -63,14 +67,45 @@ def corrected(levels, patch):
     return levels
 
 
+def respelled(levels, d, name):
+    """The levels with the wrong_word corrections of extra/<d>/words.json, made by the app's own code."""
+    fixes = []
+    for w in json.loads((HERE / f"extra/{d}/words.json").read_text(encoding="utf-8"))["items"]:
+        wrong, right = normalize(w.get("wrong_word", "").strip(), d), normalize(w.get("word", "").strip(), d)
+        if wrong and right and wrong != right and not re.search(r"\s", w["word"].strip()):
+            fixes.append([wrong, right])
+    if not fixes:
+        return levels
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        (tmp / "levels").write_text("\n".join(json.dumps(lv, ensure_ascii=False, separators=(",", ":")) for lv in levels), encoding="utf-8")
+        (tmp / "fixes").write_text(json.dumps(fixes, ensure_ascii=False), encoding="utf-8")
+        shutil.copy(APP / "lib/data/cloud/word_fixes.dart", tmp / "word_fixes.dart")
+        (tmp / "main.dart").write_text(
+            "import 'dart:convert';\nimport 'dart:io';\nimport 'word_fixes.dart';\n"
+            "void main(List<String> a) {\n"
+            "  final fixes = [for (final f in jsonDecode(File('${a[0]}/fixes').readAsStringSync()) as List) WordFix(f[0] as String, f[1] as String)];\n"
+            "  File('${a[0]}/out').writeAsStringSync(applyWordFixes(File('${a[0]}/levels').readAsStringSync(), a[1], fixes));\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        subprocess.run(["dart", str(tmp / "main.dart"), str(tmp), f"{d}/{name}"], check=True)
+        out = [json.loads(line) for line in (tmp / "out").read_text(encoding="utf-8").split("\n")]
+    changed = [new["n"] for old, new in zip(levels, out, strict=True) if old != new]
+    print(d, name, len(changed), "levels respelled", changed[:20])
+    return out
+
+
 for kind in ("ws", "cw", "gulcin"):
     for old in (OUT / "data").glob(kind + "-*"):
         shutil.rmtree(old)
 for short, d in (("s", "sorani"), ("k", "kurmanji")):
     levels = corrected(json.loads((APP / f"assets/data/{d}/wordsearch.json").read_text(encoding="utf-8")), HERE / f"v1/{d}/wordsearch.json.patch")
+    levels = respelled(levels, d, "wordsearch.json")
     for i in range(0, len(levels), PER_FILE):
         dump(OUT / f"data/ws-{short}/{i // PER_FILE}.json", [{"g": lv["g"], "w": lv["w"]} for lv in levels[i : i + PER_FILE]])
     cross = corrected(json.loads((APP / f"assets/data/{d}/levels.json").read_text(encoding="utf-8")), HERE / f"v1/{d}/levels.json.patch")
+    cross = respelled(cross, d, "levels.json")
     for i in range(0, len(cross), PER_FILE):
         part = [{"l": lv["letters"], "r": lv["rows"], "c": lv["cols"], "w": [[w["w"], w["d"], w["r"], w["c"]] for w in lv["words"]]} for lv in cross[i : i + PER_FILE]]
         dump(OUT / f"data/cw-{short}/{i // PER_FILE}.json", part)
