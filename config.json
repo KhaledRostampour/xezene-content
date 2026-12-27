@@ -20,7 +20,12 @@
     "share_links": true,
     "hidden_word": true,
     "beat_my_time": true,
-    "city_card": true
+    "city_card": true,
+    "names_crossword": true,
+    "locked_poem": true,
+    "emoji_proverb": true,
+    "group_race": true,
+    "party_game": true
   },
   "about": {
     "developer": {

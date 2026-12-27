@@ -48,6 +48,13 @@ Rules the app follows:
 
 **sections.json** (new buttons on the home screen): `id`, `template` (`quiz` or `cards`), `icon` (quiz, trophy, history, book, flower, star, lightbulb, nature, mountain, map, world, music, art, food, sport, health, child, family, animal, space, tech, math, language, chat, person, calendar, celebration, heart, school, puzzle), `color` (like `#C0392B`), `dialects`, `title` and `subtitle` per dialect, and `items` per dialect: questions in the challenge.json format (quiz), cards in the gulcin.json format (cards), or for **catalog** (a list like Pîşe, with category chips, search and a detail page): `id`, `category`, `title`, `subtitle`, `text`, `tips` (a list), `picture`, `icon`, `link`, `link_label`. Example: `kurdish_places`.
 
+Four more templates need app 1.3.0 or newer (older apps leave the section out):
+
+- **party** (phone on the forehead): one item = one subject: `{"id": "birds", "icon": "nature", "title": "Balinde", "words": ["Kew", "Bilbil", "Kevok"]}`. Best with 25 words or more.
+- **guess** (pick the answer): `prompt` (emojis or a question), `answer`, `options` (the wrong answers, three is best), optional `clue` (line above) and `fact` (shown after solving).
+- **missing** (find the missing word): `text` (`\n` = new line), `word` (as it stands in the text, 3 to 10 letters), optional `author`, `clue`, `fact`.
+- **words** (a small crossword; the phone lays it out by itself): `words` (3 to 8 words, each a single word), optional `clue`, `fact`.
+
 ## Picture names
 
 Any place picture already in the app works: `phase_01_erbil_citadel`, `phase_03_hawraman`, `phase_08_lake_van`, `phase_09_ararat`, `phase_13_sulaymaniyah`, `phase_27_newroz`, ... (the full list is the "Picture" column in the Excel workbook). New pictures come from Claude.
