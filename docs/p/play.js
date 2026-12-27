@@ -91,7 +91,21 @@ function readGrid(text, d) {
   return words;
 }
 
-const emojisOk = (s) => { const g = [...s]; return g.length >= MIN_EMOJIS && g.length <= MAX_EMOJIS && g.every((x) => EMOJIS.has(x)); };
+// One picture can be several code points, so the longest match wins; the same as emoji_text.dart
+// in the app. The sign that asks for colour may be missing.
+const emojiSet = new Set([...EMOJIS].flatMap((e) => [e, e.replaceAll("\uFE0F", "")])), emojiLongest = Math.max(...[...emojiSet].map((e) => e.length));
+const splitEmojis = (s) => {
+  const out = [];
+  for (let at = 0; at < s.length;) {
+    let n = Math.min(emojiLongest, s.length - at);
+    while (n > 0 && !emojiSet.has(s.slice(at, at + n))) n--;
+    if (!n) return null;
+    out.push(s.slice(at, at + n));
+    at += n;
+  }
+  return out;
+};
+const emojisOk = (s) => { const n = (splitEmojis(s) || []).length; return n >= MIN_EMOJIS && n <= MAX_EMOJIS; };
 
 /** The words of a poem line by line, as the app counts them. */
 const poemWords = (text) => text.split("\n").map((l) => l.split(/\s+/).filter(Boolean));

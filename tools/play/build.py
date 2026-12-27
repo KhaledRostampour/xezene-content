@@ -105,9 +105,10 @@ hashes = re.findall(r"0x[0-9a-f]{8}", (APP / "lib/features/friends/blocked_words
 (OUT / "blocked.js").write_text("// Made by tools/play/build.py. Hashes of crude words, see play.js.\nconst BLOCKED = new Set([" + ",".join(str(int(h, 16)) for h in hashes) + "]);\n")
 print(len(hashes), "blocked words")
 
-emojis = "".join(re.findall(r"^  '([^']+)',$", (APP / "lib/features/friends/emojis.dart").read_text(encoding="utf-8"), re.M))
-(OUT / "emoji.js").write_text("// Made by tools/play/build.py from the app's emojis.dart.\nconst EMOJIS = new Set([..." + json.dumps(emojis, ensure_ascii=False) + "]);\n", encoding="utf-8")
-print(len(emojis), "pictures")
+emojis = " ".join(re.findall(r"^  '([^']+)',$", (APP / "lib/features/friends/emojis.dart").read_text(encoding="utf-8"), re.M))
+(OUT / "emoji.js").write_text(
+    "// Made by tools/play/build.py from the app's emojis.dart.\nconst EMOJIS = new Set(" + json.dumps(emojis, ensure_ascii=False) + ".split(\" \"));\n", encoding="utf-8")
+print(len(emojis.split(" ")), "pictures")
 
 FONTS = {
     "vazirmatn": ("Vazirmatn-Variable.ttf", "U+0020-007E,U+00AB,U+00BB,U+00B7,U+2022,U+060C,U+061B,U+061F,U+0621-064A,U+0660-0669,U+067E,U+0686,U+0695,U+0698,U+06A4,U+06A9,U+06AF,U+06B5,U+06BE,U+06C1,U+06C6,U+06CC,U+06CE,U+06D5,U+200C-200F,U+2068,U+2069"),
