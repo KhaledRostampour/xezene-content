@@ -50,7 +50,7 @@ Rules the app follows:
 
 Four more templates need app 1.3.0 or newer (older apps leave the section out):
 
-- **party** (phone on the forehead): one item = one subject: `{"id": "birds", "icon": "nature", "title": "Balinde", "words": ["Kew", "Bilbil", "Kevok"]}`. Best with 25 words or more.
+- **party** (phone on the forehead): one item = one subject: `{"id": "birds", "icon": "nature", "title": "Balinde", "words": ["Kew", "Bilbil", "Kevok"]}`. Best with 25 words or more. From the version after 1.4.0 an item can also have `"group"` (words, act, kurdish, read, say), `"how"` (describe, act, sound, dare, meaning, when, opposite, riddle, fact, whosays, quiz, finish, sentence, quick, explain) and words with a line to read aloud: `{"word": "Heştpê", "hint": "Sê dilên wê hene"}`. Older versions read only plain words, so keep plain words while many players still have them.
 - **guess** (pick the answer): `prompt` (emojis or a question), `answer`, `options` (the wrong answers, three is best), optional `clue` (line above) and `fact` (shown after solving).
 - **missing** (find the missing word): `text` (`\n` = new line), `word` (as it stands in the text, 3 to 10 letters), optional `author`, `clue`, `fact`.
 - **words** (a small crossword; the phone lays it out by itself): `words` (3 to 8 words, each a single word), optional `clue`, `fact`.
