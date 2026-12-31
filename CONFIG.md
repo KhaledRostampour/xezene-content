@@ -10,6 +10,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 
 | switch | what it controls |
 |---|---|
+| `word_search` | Word search game button |
 | `learn` | Learn Kurdish button on the home screen |
 | `gulcin` | Gulçin poems and sayings button |
 | `jobs` | Pîşe (jobs, careers, business ideas) button, its tour step, nudges and reminders |
@@ -17,7 +18,12 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `proverb_of_the_day` | Daily proverb puzzle button |
 | `daily_event` | Daily event button |
 | `mystery_box` | Mystery gift boxes button |
-| `new_sections` | Sections added from GitHub (extra/sections.json) |
+| `new_sections` | All sections added from GitHub (extra/sections.json) |
+| `section:ID` | One section added from GitHub, by its `id` in extra/sections.json, for example `"section:kurdish_cities": false` (since 1.5.0, build 16) |
+| `emoji_puzzles` | Picture puzzles in the crossword and the word search (since 1.4.0) |
+| `doors` | Cards and help buttons that lead from the games to jobs, Gulçin and Learn (since 1.1.0) |
+| `gift_codes` | Gift code row in Settings and the gift card in the store (since 1.0.0, build 7) |
+| `store` | The store, everywhere (since 1.5.0, build 16) |
 | `journey` | Journey / map button in the bottom bar |
 | `life_skills` | Life-skill cards between levels |
 | `reminders` | Daily reminder notifications (false = none are sent, and the Settings switch is hidden) |
@@ -28,6 +34,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `advertise_with_us` | "Advertise with us" link in Settings |
 | `messages` | Messages to players from messages.json |
 | `share_links` | The app's link under every shared text (since 1.2.0) |
+| `friends` | With friends as a whole: `false` hides every game below at once (since 1.5.0, build 16) |
 | `hidden_word` | "Hidden word" in With friends (since 1.2.0) |
 | `beat_my_time` | "Faster than me?" in With friends and on the finish cards of both games (since 1.2.0) |
 | `city_card` | "My city card" in With friends (since 1.2.0) |
@@ -36,10 +43,14 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `emoji_proverb` | "Proverb in emojis" in With friends (since 1.3.0) |
 | `group_race` | "Family race" in With friends (since 1.3.0) |
 | `party_game` | "Phone on the forehead" in With friends (since 1.3.0) |
+| `word_ladder` | "Change the word" for two players in With friends (since 1.5.0) |
+| `secret_word` | "What is my word?" for two phones in With friends (since 1.5.0, build 16) |
 
 When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
 
-When all of the With friends switches (`hidden_word` to `party_game`) are false, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
+When all of the With friends switches (`hidden_word` to `secret_word`) are false, or `friends` is, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
+
+The page of today is hidden when `proverb_of_the_day`, `daily_event` and `mystery_box` are all false. Only the crossword has no switch: the app starts from it. A switch works only in app versions that know it (see "since"); older ones ignore it.
 
 Progress is never lost: a hidden section keeps the player's progress and comes back as it was when you switch it on again.
 
