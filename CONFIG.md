@@ -36,10 +36,11 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `emoji_proverb` | "Proverb in emojis" in With friends (since 1.3.0) |
 | `group_race` | "Family race" in With friends (since 1.3.0) |
 | `party_game` | "Phone on the forehead" in With friends (since 1.3.0) |
+| `word_ladder` | "Change the word" for two players in With friends (since the version after 1.4.0) |
 
 When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
 
-When all of the With friends switches (`hidden_word` to `party_game`) are false, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
+When all of the With friends switches (`hidden_word` to `word_ladder`) are false, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
 
 Progress is never lost: a hidden section keeps the player's progress and comes back as it was when you switch it on again.
 
