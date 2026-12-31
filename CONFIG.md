@@ -19,11 +19,11 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `daily_event` | Daily event button |
 | `mystery_box` | Mystery gift boxes button |
 | `new_sections` | All sections added from GitHub (extra/sections.json) |
-| `section:ID` | One section added from GitHub, by its `id` in extra/sections.json, for example `"section:kurdish_cities": false` (since 1.5.0, build 16) |
+| `section:ID` | One section added from GitHub, by its `id` in extra/sections.json, for example `"section:kurdish_cities": false` (since 1.5.1) |
 | `emoji_puzzles` | Picture puzzles in the crossword and the word search (since 1.4.0) |
 | `doors` | Cards and help buttons that lead from the games to jobs, Gulçin and Learn (since 1.1.0) |
 | `gift_codes` | Gift code row in Settings and the gift card in the store (since 1.0.0, build 7) |
-| `store` | The store, everywhere (since 1.5.0, build 16) |
+| `store` | The store, everywhere (since 1.5.1) |
 | `journey` | Journey / map button in the bottom bar |
 | `life_skills` | Life-skill cards between levels |
 | `reminders` | Daily reminder notifications (false = none are sent, and the Settings switch is hidden) |
@@ -34,7 +34,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `advertise_with_us` | "Advertise with us" link in Settings |
 | `messages` | Messages to players from messages.json |
 | `share_links` | The app's link under every shared text (since 1.2.0) |
-| `friends` | With friends as a whole: `false` hides every game below at once (since 1.5.0, build 16) |
+| `friends` | With friends as a whole: `false` hides every game below at once (since 1.5.1) |
 | `hidden_word` | "Hidden word" in With friends (since 1.2.0) |
 | `beat_my_time` | "Faster than me?" in With friends and on the finish cards of both games (since 1.2.0) |
 | `city_card` | "My city card" in With friends (since 1.2.0) |
@@ -44,7 +44,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `group_race` | "Family race" in With friends (since 1.3.0) |
 | `party_game` | "Phone on the forehead" in With friends (since 1.3.0) |
 | `word_ladder` | "Change the word" for two players in With friends (since 1.5.0) |
-| `secret_word` | "What is my word?" for two phones in With friends (since 1.5.0, build 16) |
+| `secret_word` | "What is my word?" for two phones in With friends (since 1.5.1) |
 
 When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
 
