@@ -14,6 +14,7 @@
     "rate_popup": true,
     "suggest_meaning": true,
     "google_ads": true,
+    "network_ads": true,
     "sponsor_ads": true,
     "advertise_with_us": true,
     "messages": true,
