@@ -220,7 +220,14 @@ function start() {
       names: "یاری وشەی ناوەکان", namesFrom: (n) => `${n} یارییەکی وشەی لە ناوەکان بۆ تۆ دروست کردووە`, namesHow: "دەست لە ناوێک بدە و پیتەکانی ببەستەوە", namesDone: "هەموو ناوەکانت دۆزییەوە!",
       poemFrom: (n) => `${n} شیعرێکی بۆ تۆ قفڵ داوە`, poemHow: "وشە ونبووەکە بدۆزەوە", poemDone: "کرایەوە!",
       beat: "لە من خێراترە؟", calls: (n) => `${n} تۆی بۆ پێشبڕکێ بانگ کردووە`, rule: (w, t) => `هەموو ${w} وشەکە لە کەمتر لە ${t} دا بدۆزەوە.`, go: "دەست پێ بکە", you: "تۆ",
-      won: "بردتەوە!", tie: "یەکسانن!", lost: "هەموو وشەکانت دۆزییەوە!", mine: (t) => `کاتی تۆ: ${t}`, again: "دووبارە هەوڵ بدە", callFriend: "هاوڕێیەک بانگ بکە", name: "ناوی خۆت",
+      won: "بردتەوە!", tie: "یەکسانن!", lost: "هەموو وشەکانت دۆزییەوە!", mine: (t) => `کاتی تۆ: ${t}`, again: "دووبارە هەوڵ بدە", name: "ناوی خۆت",
+      send: "ئەنجامەکەت بنێرە",
+      wonMsg: (m, y) => `🏆 پێشبڕکێکەتم بردەوە! کاتی من: ${m}، کاتی تۆ: ${y}. دەتوانیت لێم ببەیتەوە؟`,
+      lostMsg: (m, y) => `👏 ئەم جارە تۆ بردتەوە! کاتی تۆ: ${y}، کاتی من: ${m}. جارێکی تر هەوڵ دەدەمەوە!`,
+      tieMsg: (m) => `🤝 یەکسان بووین! هەردووکمان لە ${m} دا هەموو وشەکانمان دۆزییەوە. کێ خێراتر دەبێت؟`,
+      placeMsg: (k) => (k === 1 ? "🏆 ئێستا من یەکەمم!" : `👏 من ئێستا لە پلەی ${digits(k)}دام.`),
+      didMsg: (x, k) => `🏆 ${x}، ${k ? `بە ${digits(k)} هەڵە` : "بەبێ هەڵە"}! یەکێکی تریشم بۆ بنێرە!`,
+      did: { word: "وشە شاراوەکەتم دۆزییەوە", names: "هەموو ناوەکانی یارییەکەتم دۆزییەوە", emoji: "پەندە ئیمۆجییەکەتم ناسییەوە", poem: "قفڵی شیعرەکەتم کردەوە", proverb: "🏆 پەندەکەتم دۆزییەوە!" },
       timeMsg: (t, l) => `⏱ هەموو وشەکانم لە ${t} دا دۆزییەوە. دەتوانیت لە من خێراتر بیت؟\n${l}`,
       cross: "یاری وشە", search: "وشە بدۆزەوە", level: (n) => `ئاستی ${n}`, proverb: "پەندی پێشینان", today: "پەندی ئەمڕۆ", clue: "ڕێنمایی", phow: "پیتەکان ببەستەوە و وشەکانی پەندەکە بدۆزەوە", solved: "ئافەرین! پەندەکەت دۆزییەوە", line: (a, b) => `${a} لە ${b} وشە بە یەکەم هەوڵ`,
       can: "تۆش دەتوانیت؟", share: "هاوبەشکردن", next: "پەندی دووەم", tomorrow: "بەیانی دوو پەندی نوێ دێن", copied: "کۆپی کرا", missing: "ئەم مەتەڵە نەدۆزرایەوە", net: "ئینتەرنێت نییە، دووبارە هەوڵ بدە", bad: "لینکەکە تەواو نییە. ئەمە پەندی ئەمڕۆیە:",
@@ -236,7 +243,14 @@ function start() {
       names: "Xaçepirsa navan", namesFrom: (n) => `${n} ji te re xaçepirsek ji navan çêkiriye`, namesHow: "Li navekî bitikîne û tîpên wî girêde", namesDone: "Te hemû nav dîtin!",
       poemFrom: (n) => `${n} ji te re helbestek kilît kiriye`, poemHow: "Peyva winda bibîne", poemDone: "Vebû!",
       beat: "Ji min zûtir e?", calls: (n) => `${n} te vedixwîne pêşbaziyê`, rule: (w, t) => `Her ${w} peyvan di kêmtirî ${t} de bibîne.`, go: "Dest pê bike", you: "Tu",
-      won: "Te qezenc kir!", tie: "Wekhev in!", lost: "Te hemû peyv dîtin!", mine: (t) => `Dema te: ${t}`, again: "Dîsa biceribîne", callFriend: "Hevalekî vexwîne", name: "Navê te",
+      won: "Te qezenc kir!", tie: "Wekhev in!", lost: "Te hemû peyv dîtin!", mine: (t) => `Dema te: ${t}`, again: "Dîsa biceribîne", name: "Navê te",
+      send: "Encama xwe bişîne",
+      wonMsg: (m, y) => `🏆 Min pêşbaziya te qezenc kir! Dema min: ${m}, dema te: ${y}. Tu dikarî min têk bibî?`,
+      lostMsg: (m, y) => `👏 Vê carê te qezenc kir! Dema te: ${y}, dema min: ${m}. Ez ê dîsa biceribînim!`,
+      tieMsg: (m) => `🤝 Em wekhev in! Me herduyan hemû peyv di ${m} de dîtin. Kî dê zûtir be?`,
+      placeMsg: (k) => (k === 1 ? "🏆 Niha ez yekem im!" : `👏 Niha ez di rêza ${k} de me.`),
+      didMsg: (x, k) => `🏆 ${x}, ${k ? (k === 1 ? "bi şaşiyekê" : `bi ${k} şaşiyan`) : "bê şaşî"}! Yeke din jî ji min re bişîne!`,
+      did: { word: "Min peyva te ya veşartî dît", names: "Min hemû navên xaçepirsa te dîtin", emoji: "Min gotina te ya bi emojiyan nas kir", poem: "Min kilîta helbesta te vekir", proverb: "🏆 Min gotina te dît!" },
       timeMsg: (t, l) => `⏱ Min hemû peyv di ${t} de dîtin. Tu dikarî ji min zûtir bî?\n${l}`,
       cross: "Xaçepirs", search: "Peyvan bibîne", level: (n) => `Asta ${n}`, proverb: "Gotinên pêşiyan", today: "Gotina îro", clue: "Nîşan", phow: "Tîpan girêde û peyvên gotinê bibîne", solved: "Aferîn! Te gotin dît", line: (a, b) => `${a} ji ${b} peyvan di hewldana yekem de`,
       can: "Tu jî dikarî?", share: "Parve bike", next: "Gotina duyem", tomorrow: "Sibê du gotinên nû tên", copied: "Hat kopîkirin", missing: "Ev mamik nehat dîtin", net: "Înternet tune, dîsa biceribîne", bad: "Lînk ne temam e. Ev gotina îro ye:",
@@ -454,9 +468,11 @@ function start() {
   const bulb = (onClick) => el("button", { class: "round", type: "button", "aria-label": t.hint, id: "hint", on: { click: onClick } }, icon("bulb"));
 
   // ---------- one word to find ----------
-  /** What a friend wrote, with their name, and the way to the app. */
-  const message = (p, campaign) => [
-    el("p", { class: "greet" + ([...p.text].length > 40 ? " long" : "") }, p.text || t.greet[p.greeting]), el("p", {}, t.sender(who(p.from))), !IPHONE && el("p", { class: "lead" }, t.back), appPart(campaign),
+  /** Tells the friend how it went, as in the app (puzzleReply): never the answer itself. */
+  const reply = (what, wrong) => button(t.send, () => shareText(`${t.didMsg(t.did[what], wrong)}\n${PAGE}get/#reply-${d}`), "btn blue");
+  /** What a friend wrote, with their name, the answer to them, and the way to the app. */
+  const message = (p, what, wrong) => [
+    el("p", { class: "greet" + ([...p.text].length > 40 ? " long" : "") }, p.text || t.greet[p.greeting]), el("p", {}, t.sender(who(p.from))), reply(what, wrong), !IPHONE && el("p", { class: "lead" }, t.back), appPart(what + "_done"),
   ];
   const headCard = (title, how, ...more) => el("div", { class: "card" }, el("h1", {}, title), how, more);
 
@@ -465,21 +481,21 @@ function start() {
     const g = [...word], how = el("p", {}, say), pre = preview();
     const tiles = g.map(() => el("div", { class: "tile" })), row = el("div", { class: "tiles" }, tiles);
     row.style.setProperty("--t", `min(50px, calc((min(100vw, 520px) - 28px) / ${g.length} - 7px))`);
-    let shown = 0, done = false;
+    let shown = 0, done = false, wrong = 0;
     const solve = () => {
       if (done) return;
       done = true;
       good();
       pre.show(word, "good");
       tiles.forEach((x, i) => { x.className = "tile on"; x.textContent = g[i]; });
-      setTimeout(() => { fanfare(); confetti(); solved(); }, 750);
+      setTimeout(() => { fanfare(); confetti(); solved(wrong); }, 750);
     };
     const w = wheel(hiddenLetters(word), {
       change: (x) => { if (!done) pre.show(x); },
       submit: (x) => {
         if (done) return;
         if (x === word) solve();
-        else { bad(); pre.show(x, "bad"); how.textContent = t.no; }
+        else { bad(); wrong++; pre.show(x, "bad"); how.textContent = t.no; }
       },
     });
     stop = w.off;
@@ -495,7 +511,7 @@ function start() {
 
   function hiddenWord(p, code) {
     footer("word", code);
-    oneWord(p.word, { title: t.from(who(p.from)), how: t.how, solved: () => popup(t.found, mark("heart"), el("p", { class: "big" }, h12(p.word)), message(p, "word_done")) });
+    oneWord(p.word, { title: t.from(who(p.from)), how: t.how, solved: (wrong) => popup(t.found, mark("heart"), el("p", { class: "big" }, h12(p.word)), message(p, "word", wrong)) });
   }
 
   // ---------- a poem with one word missing ----------
@@ -508,7 +524,7 @@ function start() {
       let i = 0;
       return el("div", { class: "poem" + (poem[0].length > 110 ? " long" : "") }, lines.map((l) => el("div", {}, l.map((w) => (i++ === p.gap ? el("mark", open ? { class: "open" } : { "aria-hidden": "true" }, w) : el("span", {}, w))))), poem[1] && el("small", {}, poem[1]));
     };
-    oneWord(word, { title: t.poemFrom(who(p.from)), how: t.poemHow, above: el("div", { class: "card above" }, show(false)), solved: () => popup(t.poemDone, mark("lock"), show(true), message(p, "poem_done")) });
+    oneWord(word, { title: t.poemFrom(who(p.from)), how: t.poemHow, above: el("div", { class: "card above" }, show(false)), solved: (wrong) => popup(t.poemDone, mark("lock"), show(true), message(p, "poem", wrong)) });
   }
 
   // ---------- a proverb in pictures ----------
@@ -517,17 +533,17 @@ function start() {
     const all = await load(`data/proverbs-${p.d}.json`), right = all.findIndex((x) => x.id === p.id);
     if (right < 0) return failed(t.missing, "emoji", code);
     const { options, answer } = guessChoices(right, all.length, p.id), how = el("p", {}, t.emojiHow);
-    let done = false;
+    let done = false, wrong = 0;
     const keys = options.map((k, i) => button(all[k].text, () => {
       if (done) return;
-      if (i !== answer) { bad(); keys[i].disabled = true; how.textContent = t.no; return; }
+      if (i !== answer) { bad(); wrong++; keys[i].disabled = true; how.textContent = t.no; return; }
       done = true;
       good();
       keys[i].classList.add("right");
       setTimeout(() => {
         fanfare();
         confetti();
-        popup(t.emojiFound, el("p", { class: "emojis", dir: "ltr" }, p.emojis), el("p", { class: "greet long" }, `«${all[right].text}»`), el("p", {}, all[right].clue), !IPHONE && el("p", { class: "lead" }, t.back), appPart("emoji_done"));
+        popup(t.emojiFound, el("p", { class: "emojis", dir: "ltr" }, p.emojis), el("p", { class: "greet long" }, `«${all[right].text}»`), el("p", {}, all[right].clue), reply("emoji", wrong), !IPHONE && el("p", { class: "lead" }, t.back), appPart("emoji_done"));
       }, 750);
     }, "choice"));
     main.replaceChildren(headCard(t.emojiFrom(who(p.from)), how), el("div", { class: "card emojis", dir: "ltr" }, p.emojis), el("div", { class: "choices" }, keys));
@@ -555,7 +571,7 @@ function start() {
     const words = p.words.map((w) => ({ word: w[0], cells: wordCells(p.d, w) })), all = words.flatMap((w) => w.cells);
     const how = el("p", {}, t.namesHow), pre = preview(), row = el("div", { class: "wheelrow" }), count = el("small", {});
     const filled = new Set(), key = ([, r, c]) => r + "," + c, isDone = (w) => w.cells.every((x) => filled.has(key(x)));
-    let active = -1, w = null;
+    let active = -1, w = null, wrong = 0;
     const easiest = () => {
       let best = -1, most = -Infinity;
       words.forEach((x, i) => {
@@ -579,7 +595,7 @@ function start() {
       w = wheel(hiddenLetters(words[i].word), {
         change: (x) => pre.show(x),
         submit: (x) => {
-          if (x !== words[active].word) { bad(); pre.show(x, "bad"); how.textContent = t.no; return; }
+          if (x !== words[active].word) { bad(); wrong++; pre.show(x, "bad"); how.textContent = t.no; return; }
           fill(words[active].cells);
           pre.show(x, "good");
         },
@@ -597,7 +613,7 @@ function start() {
       good();
       pre.show("");
       choose(easiest());
-      if (active < 0) setTimeout(() => { fanfare(); confetti(); popup(t.namesDone, mark("heart"), el("p", {}, words.map((x) => h12(x.word)).join(" · ")), message(p, "names_done")); }, 750);
+      if (active < 0) setTimeout(() => { fanfare(); confetti(); popup(t.namesDone, mark("heart"), el("p", {}, words.map((x) => h12(x.word)).join(" · ")), message(p, "names", wrong)); }, 750);
     };
     stop = () => { board.off(); if (w) w.off(); };
     board.room.classList.add("names");
@@ -623,6 +639,19 @@ function start() {
     return el("div", { class: "race" }, times.map((x, i) => (times.length <= most || i < most - (at >= most ? 1 : 0) || i === at) && el("div", { class: i === at ? "me" : "" }, el("i", {}, ["🥇", "🥈", "🥉"][i] || digits(i + 1)), el("span", {}, x.name || t.friend), el("b", {}, clock(x.seconds)))));
   }
 
+  /** What goes back to the friend: who won, or this player's place among many (raceReply in the app). */
+  function raceReply(times, me, link) {
+    const mine = times.find((x) => x.name === me).seconds, others = times.filter((x) => x.name !== me);
+    if (times.length > 2) {
+      const lines = times.map((x, k) => `${["🥇", "🥈", "🥉"][k] || digits(k + 1) + "."} ${x.name || t.friend}  ${clock(x.seconds)}`).join("\n");
+      return `${t.placeMsg(1 + others.filter((x) => x.seconds < mine).length)}\n${t.groupMsg(lines, link)}`;
+    }
+    // one's own race, with nobody else in it yet
+    if (!others.length) return t.timeMsg(clock(mine), link);
+    const yours = others[0].seconds;
+    return `${mine === yours ? t.tieMsg(clock(mine)) : (mine < yours ? t.wonMsg : t.lostMsg)(clock(mine), clock(yours))}\n${link}`;
+  }
+
   async function timeToBeat(p, code) {
     footer("time", code);
     const game0 = p.kind === "g" ? p.game : p.kind, cross = game0 === "x", i = p.level - 1, file = await load(`data/${cross ? "cw" : "ws"}-${p.d}/${Math.floor(i / PER_FILE)}.json`);
@@ -637,7 +666,7 @@ function start() {
     let table = tidyTimes([...timesOf(p), ...(before ? timesOf(before) : [])], myName);
     const save = () => store.set(place, JSON.stringify([encode(raceOf(game0, p.d, p.level, table)), myName]));
     save();
-    const first = table[0], group = table.length > 1;
+    const first = table[0], group = table.length > 2;
     const mine = el("b", {}, clock(0)), me = el("div", { class: "time me" }, el("span", {}, t.you), mine);
     let used = 0, since = 0, timer = 0, running = false;
     const now = () => Math.max(1, Math.floor((used + (since ? performance.now() - since : 0)) / 1000));
@@ -669,7 +698,7 @@ function start() {
         draw();
         const name = el("input", { class: "field", maxlength: MAX_NAME, placeholder: t.nameTable, "aria-label": t.nameTable, autocomplete: "given-name" });
         const box = popup(win ? t.won : s === best ? t.tie : t.lost, mark(win ? "cup" : "clock", true), el("p", { class: "greet" }, t.mine(clock(s))), list,
-          s <= MAX_SECONDS && [!myName && name, button(table.length + (myName ? 0 : 1) > 2 ? t.toGroup : t.callFriend, () => {
+          s <= MAX_SECONDS && [!myName && name, button(table.length + (myName ? 0 : 1) > 2 ? t.toGroup : t.send, () => {
             if (!myName) {
               const typed = cleanName(name.value);
               if (!typed) { name.focus(); return; }
@@ -681,7 +710,7 @@ function start() {
               draw();
             }
             const link = PAGE + "#" + encode(raceOf(game0, p.d, p.level, table));
-            shareText(t.groupMsg(table.map((x, k) => `${["🥇", "🥈", "🥉"][k] || digits(k + 1) + "."} ${x.name || t.friend}  ${clock(x.seconds)}`).join("\n"), link));
+            shareText(raceReply(table, myName, link));
           }, "btn blue")],
           appPart("time_done"), button(t.again, () => begin(box), "quiet"));
       }, 700);
@@ -699,7 +728,7 @@ function start() {
       timer = setInterval(show, 250);
     };
     main.replaceChildren(el("div", { class: "times" }, el("div", { class: "time" }, el("span", {}, who(first.name)), el("b", {}, clock(first.seconds))), me), ...game.nodes);
-    const intro = popup(group ? t.race : t.beat, mark("clock", true), group ? raceTable(table, myName) : el("p", {}, el("b", {}, t.calls(who(first.name)))), el("p", { class: "small" }, `${cross ? t.cross : t.search} · ${t.level(digits(p.level))}`), el("p", {}, t.rule(digits(lv.w.length), clock(first.seconds))), button(t.go, () => begin(intro)));
+    const intro = popup(group ? t.race : t.beat, mark("clock", true), table.length > 1 ? raceTable(table, myName) : el("p", {}, el("b", {}, t.calls(who(first.name)))), el("p", { class: "small" }, `${cross ? t.cross : t.search} · ${t.level(digits(p.level))}`), el("p", {}, t.rule(digits(lv.w.length), clock(first.seconds))), button(t.go, () => begin(intro)));
   }
 
   /** The letters come with reset(), when the clock starts. */
@@ -864,6 +893,7 @@ function start() {
         },
       });
       if (w) row.replaceChildren(w.box, bulb(() => {
+        if (active < 0) return;
         note(880, 0, 0.3);
         if (++hints[active] >= glyphs[active].length) solve(active);
         else paint();
@@ -888,7 +918,9 @@ function start() {
       const first = [...marks].filter((m) => m === "g").length, line = t.line(digits(first), digits(marks.length));
       const link = PAGE + "#" + encode({ kind: "p", d, id: q.id });
       popup(t.solved, el("p", { class: "greet" }, q.text), squares && el("div", { class: "squares" + (marks.length > 7 ? " many" : ""), "aria-hidden": "true" }, squares), squares && el("p", {}, line),
-        button(t.share, () => shareText(`${t.proverb}\n${squares}\n${line}\n${t.can}\n${t.tag}\n${link}`), "btn blue"),
+        p
+          ? button(t.send, () => shareText([t.did.proverb, squares && `${squares}\n${line}`, link].filter(Boolean).join("\n")), "btn blue")
+          : button(t.share, () => shareText(`${t.proverb}\n${squares}\n${line}\n${t.can}\n${t.tag}\n${link}`), "btn blue"),
         !p && slot === 0 ? button(t.next, () => open(null, 1)) : appPart("proverb_done"),
         !p && slot === 1 ? el("p", { class: "note" }, t.tomorrow) : null);
     };
