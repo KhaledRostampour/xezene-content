@@ -25,7 +25,15 @@
     "locked_poem": true,
     "emoji_proverb": true,
     "group_race": true,
-    "party_game": true
+    "party_game": true,
+    "friends": true,
+    "word_ladder": true,
+    "secret_word": true,
+    "word_search": true,
+    "emoji_puzzles": true,
+    "doors": true,
+    "gift_codes": true,
+    "store": true
   },
   "about": {
     "developer": {
