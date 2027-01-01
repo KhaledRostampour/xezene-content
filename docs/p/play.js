@@ -248,7 +248,7 @@ function start() {
       wonMsg: (m, y) => `🏆 Min pêşbaziya te qezenc kir! Dema min: ${m}, dema te: ${y}. Tu dikarî min têk bibî?`,
       lostMsg: (m, y) => `👏 Vê carê te qezenc kir! Dema te: ${y}, dema min: ${m}. Ez ê dîsa biceribînim!`,
       tieMsg: (m) => `🤝 Em wekhev in! Me herduyan hemû peyv di ${m} de dîtin. Kî dê zûtir be?`,
-      placeMsg: (k) => (k === 1 ? "🏆 Niha ez yekem im!" : `👏 Niha ez di rêza ${k} de me.`),
+      placeMsg: (k) => (k === 1 ? "🏆 Niha ez yekem im!" : `👏 Rêza min niha: ${k}.`),
       didMsg: (x, k) => `🏆 ${x}, ${k ? (k === 1 ? "bi şaşiyekê" : `bi ${k} şaşiyan`) : "bê şaşî"}! Yeke din jî ji min re bişîne!`,
       did: { word: "Min peyva te ya veşartî dît", names: "Min hemû navên xaçepirsa te dîtin", emoji: "Min gotina te ya bi emojiyan nas kir", poem: "Min kilîta helbesta te vekir", proverb: "🏆 Min gotina te dît!" },
       timeMsg: (t, l) => `⏱ Min hemû peyv di ${t} de dîtin. Tu dikarî ji min zûtir bî?\n${l}`,
