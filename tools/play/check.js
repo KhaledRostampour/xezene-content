@@ -83,7 +83,7 @@ for (const d of "sk") {
     assert.strictEqual(textHash(id) % 16, i);
     if (poemWords(text).flat().some((w) => poemWord(w, d))) n++;
   }
-  assert.ok(n > 1000, d);
+  assert.ok(n > 800, d); // as in test/friends_test.dart of the app
   console.log(d, n, "poems and proverbs to lock");
 }
 assert.strictEqual(poemWord("«Evîn,", "k"), "EVÎN");
