@@ -18,7 +18,7 @@ can take up to 12 hours). Settings, "new content", checks right away.
 | `minLevel` | no ads before this level (players who only use other sections: this many levels' worth of breaks) |
 | `minGapLevels`, `maxGapLevels` | an ad comes after a random number of "levels" in this range, counted over **all sections** (see below) |
 | `cooldownSeconds` | at least this long between two ads |
-| `quietLevels` | after any card (ad, life skill or message) no other card for this many levels (default 5, app version 5 and later) |
+| `quietLevels` | after any card (ad, life skill or message) no other card for this many levels, in all games together (default 5, app 1.0.0+5 and later). A finished place also starts a short quiet time |
 | `maxPerDay` | at most this many advertiser cards a day (default 8) |
 | `maxPerSession` | at most this many each time the app is opened (default 4) |
 | `sessionGraceSeconds` | no card in the first seconds after the app opens (default 90) |
@@ -43,8 +43,24 @@ counter fills from every section. Default `stepWeights` (4 = one crossword level
 | `gulcin` | one Gulçin card swiped | 1 |
 
 Example: `"stepWeights": {"gulcin": 2}` makes Gulçin readers see cards twice as often.
-A popup from messages.json and an ad never come at the same break. Google ads (when on)
+A popup from messages.json and an ad never come at the same break. Unity ads (below)
 stay in the crossword and word search only.
+
+## Unity Ads (the ad network)
+
+The app also shows ads of Unity Ads, which pays by itself. They never add a break: they take
+their turn in the breaks above, after `sponsorsPerNetworkAd` of your own advertiser cards.
+
+| `sponsorsPerNetworkAd` | result |
+|---|---|
+| 2 (default) | two advertiser cards, then one Unity ad |
+| 1 | one each |
+| 0 | Unity takes every break it has an ad for |
+
+Where Unity has no ad (offline, or a country it does not serve) your advertisers get the break.
+The video for stars in the store does not count as a break; players start it themselves, at most
+3 times a day. `"network_ads": false` in config.json stops all Unity ads. Google's own ads
+(AdMob) are not possible: Google does not accept apps in Kurdish.
 
 ## One advertiser (inside `"campaigns": [ ... ]`, separated by commas)
 
@@ -77,7 +93,7 @@ stay in the crossword and word search only.
 | `active` | false = paused |
 | `dialects` | only these players (`sorani`, `kurmanji`); leave out for both |
 | `dialectWeight` | both, but more often for one: `{"kurmanji": 3, "sorani": 1}`; 0 = never |
-| `start`, `end` | first and last day it runs (YYYY-MM-DD, by the phone's date, also offline). Leave `end` out = no end |
+| `start`, `end` | first and last day it runs (YYYY-MM-DD, by the phone's date, also offline). Leave `end` out = no end. App 1.0.0+5 and later also delete the picture after the end |
 | `fromLevel`, `toLevel` | only players on these levels |
 | `maxShows` | at most this many times per player |
 | `minGap`, `maxGap` | after this ad, the next ad comes this many levels later |
@@ -103,6 +119,11 @@ everyone gets a fair share.
   the advertiser's own tracking link) as the button value.
 - Exact "how many people saw it" needs a small counter server; ask Claude if you want one later
   (a free Cloudflare Worker is enough).
+
+## Looking at the ads in a test build
+`--dart-define=ADS_PREVIEW=true` shows a card after every second level from level 1, without waiting
+times, caps or "no ads" purchases. Only for the Xezêne Test app: never build the Google Play file with it.
+The real pace is the numbers at the top of ads.json.
 
 ## The "advertise here" card next to real advertisers
 `showSample` only fills breaks where no advertiser fits. To keep the card in the rotation while

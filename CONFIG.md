@@ -29,7 +29,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `reminders` | Daily reminder notifications (false = none are sent, and the Settings switch is hidden) |
 | `rate_popup` | The automatic "rate us" popup after level 12 |
 | `suggest_meaning` | Edit / send a word meaning buttons in the word card |
-| `google_ads` | Google AdMob ads: between levels and "watch a video for stars" |
+| `network_ads` | Unity Ads: between levels and "watch a video for stars" (from the first version with Unity Ads; replaces `google_ads`, which only older versions read) |
 | `sponsor_ads` | Advertiser cards between levels (ads.json) |
 | `advertise_with_us` | "Advertise with us" link in Settings |
 | `messages` | Messages to players from messages.json |
@@ -46,7 +46,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `word_ladder` | "Change the word" for two players in With friends (since 1.5.0) |
 | `secret_word` | "What is my word?" for two phones in With friends (since 1.5.1) |
 
-When both `google_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
+When both `network_ads` and `sponsor_ads` are false, the "no ads" button and the remove-ads purchase are hidden too (there is nothing to remove). Players who already bought it keep it.
 
 When all of the With friends switches (`hidden_word` to `secret_word`) are false, or `friends` is, the With friends button on the home screen is hidden. Puzzles that were already sent still open.
 
