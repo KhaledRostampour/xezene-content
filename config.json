@@ -32,6 +32,7 @@
     "secret_word": true,
     "word_search": true,
     "emoji_puzzles": true,
+    "kurdish_sounds": true,
     "doors": true,
     "gift_codes": true,
     "store": true

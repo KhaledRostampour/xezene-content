@@ -21,6 +21,7 @@ Changes show on a phone the **next time the app is opened** after it downloaded 
 | `new_sections` | All sections added from GitHub (extra/sections.json) |
 | `section:ID` | One section added from GitHub, by its `id` in extra/sections.json, for example `"section:kurdish_cities": false` (since 1.5.1) |
 | `emoji_puzzles` | Picture puzzles in the crossword and the word search (since 1.4.0) |
+| `kurdish_sounds` | Names of sounds in the crossword, the word search and the challenge (since 1.7.0) |
 | `doors` | Cards and help buttons that lead from the games to jobs, Gulçin and Learn (since 1.1.0) |
 | `gift_codes` | Gift code row in Settings and the gift card in the store (since 1.0.0, build 7) |
 | `store` | The store, everywhere (since 1.5.1) |
